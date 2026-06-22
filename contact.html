@@ -449,63 +449,6 @@
             border: 0;
         }
 
-        #scrollTopBtn {
-            position: fixed;
-            bottom: 80px;
-            right: 24px;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background-color: #A23321;
-            color: #fff;
-            border: none;
-            box-shadow: 0 4px 12px rgba(162, 51, 33, 0.4);
-            cursor: pointer;
-            font-size: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.3s ease, transform 0.2s ease, background-color 0.2s ease;
-            opacity: 0;
-            visibility: hidden;
-            z-index: 999;
-        }
-        #scrollTopBtn:hover {
-            background-color: #7d2a1d;
-            transform: scale(1.05);
-        }
-        #scrollTopBtn.visible {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        #whatsappFloat {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 1000;
-            width: 58px;
-            height: 58px;
-            border-radius: 50%;
-            background-color: #25D366;
-            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-        }
-        #whatsappFloat:hover {
-            transform: scale(1.08);
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.55);
-        }
-        #whatsappFloat i.fa-whatsapp {
-            font-size: 36px;
-            color: #fff;
-        }
-
         .fade-in-up {
             animation: fadeUp 0.8s ease forwards;
         }
@@ -518,6 +461,66 @@
                 opacity: 1;
                 transform: translateY(0);
             }
+        }
+
+        /* ================================================================ */
+        /* FLOATING ACTION BUTTONS (FAB) - SATU CONTAINER                   */
+        /* ================================================================ */
+        .fab-container {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            display: flex;
+            flex-direction: row;
+            gap: 12px;
+            z-index: 9999;
+            align-items: center;
+        }
+
+        .fab-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            background-color: transparent; /* diatur per tombol */
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Tombol WhatsApp */
+        .fab-wa {
+            background-color: #25D366;
+        }
+        .fab-wa:hover {
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Tombol Scroll ke Atas */
+        .fab-top {
+            background-color: #B22222; /* Merah bata perusahaan */
+        }
+        .fab-top:hover {
+            box-shadow: 0 8px 24px rgba(178, 34, 34, 0.4);
+        }
+
+        /* State hidden untuk tombol panah */
+        .fab-top.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: scale(0.8);
         }
 
         /* ================================================================ */
@@ -591,21 +594,16 @@
                 padding: 11px 0;
             }
 
-            #scrollTopBtn {
-                width: 42px;
-                height: 42px;
-                font-size: 18px;
-                bottom: 72px;
-                right: 16px;
+            /* Ukuran FAB di tablet */
+            .fab-btn {
+                width: 48px;
+                height: 48px;
+                font-size: 22px;
             }
-            #whatsappFloat {
-                width: 52px;
-                height: 52px;
-                bottom: 16px;
-                right: 16px;
-            }
-            #whatsappFloat i.fa-whatsapp {
-                font-size: 30px;
+            .fab-container {
+                bottom: 20px;
+                right: 20px;
+                gap: 10px;
             }
         }
 
@@ -697,6 +695,18 @@
             }
             .form-label {
                 font-size: 0.8rem;
+            }
+
+            /* Ukuran FAB di mobile kecil */
+            .fab-btn {
+                width: 48px;
+                height: 48px;
+                font-size: 22px;
+            }
+            .fab-container {
+                bottom: 18px;
+                right: 18px;
+                gap: 10px;
             }
         }
 
@@ -983,21 +993,23 @@
 </footer>
 
 <!-- ================================================================ -->
-<!-- FLOATING BUTTONS                                                 -->
+<!-- FLOATING ACTION BUTTONS (SATU CONTAINER)                         -->
 <!-- ================================================================ -->
-
-<a id="whatsappFloat"
-href="https://wa.me/6281234567890?text=Halo%20PT.%20Triguna%20Mitra%20Teknik%2C%20saya%20ingin%20konsultasi%20mengenai%20proyek."
-target="_blank"
-rel="noopener noreferrer"
-aria-label="Hubungi via WhatsApp"
-title="Hubungi via WhatsApp">
-<i class="fab fa-whatsapp"></i>
-</a>
-
-<button id="scrollTopBtn" aria-label="Kembali ke atas" title="Kembali ke atas">
-    <i class="fas fa-arrow-up"></i>
-</button>
+<div class="fab-container" id="fabContainer">
+    <!-- WhatsApp (kiri) -->
+    <a href="https://wa.me/6281234567890?text=Halo%20PT.%20Triguna%20Mitra%20Teknik%2C%20saya%20ingin%20konsultasi%20mengenai%20proyek."
+       target="_blank"
+       rel="noopener noreferrer"
+       class="fab-btn fab-wa"
+       aria-label="Hubungi via WhatsApp"
+       title="Hubungi via WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <!-- Scroll ke atas (kanan) -->
+    <button class="fab-btn fab-top hidden" id="scrollTopBtn" aria-label="Kembali ke atas" title="Kembali ke atas">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+</div>
 
 <!-- ================================================================ -->
 <!-- JAVASCRIPT                                                       -->
@@ -1050,15 +1062,15 @@ title="Hubungi via WhatsApp">
         });
 
         // ============================================================
-        // SCROLL TO TOP
+        // SCROLL TO TOP BUTTON (muncul setelah scroll > 250px)
         // ============================================================
         const scrollBtn = document.getElementById('scrollTopBtn');
 
         function toggleScrollBtn() {
-            if (window.scrollY > 400) {
-                scrollBtn.classList.add('visible');
+            if (window.scrollY > 250) {
+                scrollBtn.classList.remove('hidden');
             } else {
-                scrollBtn.classList.remove('visible');
+                scrollBtn.classList.add('hidden');
             }
         }
 

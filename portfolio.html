@@ -143,7 +143,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.5);
+            background: rgba(0, 0, 0, 0.5);
             z-index: 998;
             opacity: 0;
             transition: opacity 0.3s ease;
@@ -165,7 +165,7 @@
             z-index: 999;
             padding: 80px 30px 30px 30px;
             transition: right 0.3s ease;
-            box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
             overflow-y: auto;
         }
 
@@ -361,15 +361,6 @@
         /* ================================================================ */
         /* PORTFOLIO STYLES                                                 */
         /* ================================================================ */
-        #scrollTopBtn {
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-        #scrollTopBtn.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
         .portfolio-card .overlay {
             transition: opacity 0.3s ease;
         }
@@ -522,6 +513,62 @@
         }
 
         /* ================================================================ */
+        /* FLOATING ACTION BUTTONS - SATU CONTAINER                         */
+        /* ================================================================ */
+        .fab-container {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            display: flex;
+            flex-direction: row;
+            gap: 12px;
+            z-index: 99999;
+            align-items: center;
+        }
+
+        .fab-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .fab-wa {
+            background-color: #25D366;
+        }
+        .fab-wa:hover {
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+        }
+
+        .fab-top {
+            background-color: #B22222; /* Merah bata perusahaan */
+        }
+        .fab-top:hover {
+            box-shadow: 0 8px 24px rgba(178, 34, 34, 0.4);
+        }
+
+        .fab-top.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: scale(0.8);
+        }
+
+        /* ================================================================ */
         /* RESPONSIVE                                                       */
         /* ================================================================ */
 
@@ -607,15 +654,17 @@
                 font-size: 15px;
                 padding: 11px 0;
             }
-        }
 
-        @media (max-width: 640px) {
-            #scrollTopBtn {
-                width: 42px;
-                height: 42px;
-                font-size: 18px;
-                bottom: 72px;
-                right: 16px;
+            /* Ukuran FAB di tablet */
+            .fab-btn {
+                width: 48px;
+                height: 48px;
+                font-size: 22px;
+            }
+            .fab-container {
+                bottom: 20px;
+                right: 20px;
+                gap: 10px;
             }
         }
 
@@ -697,6 +746,18 @@
                 font-size: 24px;
                 top: 16px;
                 right: 16px;
+            }
+
+            /* Ukuran FAB di mobile kecil */
+            .fab-btn {
+                width: 48px;
+                height: 48px;
+                font-size: 22px;
+            }
+            .fab-container {
+                bottom: 18px;
+                right: 18px;
+                gap: 10px;
             }
         }
 
@@ -799,7 +860,7 @@
                 <span class="filter-label">
                     <i class="fas fa-sliders-h"></i> Kategori
                 </span>
-                
+
                 <!-- Tabs Desktop -->
                 <div class="filter-tabs" id="filterTabs">
                     <button class="filter-btn active" data-filter="all">ALL</button>
@@ -854,33 +915,6 @@
                     <div class="text-4xl md:text-5xl font-extrabold text-gray-800">102+</div>
                     <div class="text-gray-500 font-medium mt-1">Mitra Aktif</div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================================================================ -->
-    <!-- CLIENT LOGOS SECTION                                             -->
-    <!-- ================================================================ -->
-    <section class="py-12 md:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h3 class="text-center text-sm uppercase tracking-wider text-gray-400 font-semibold mb-8">
-                — MITRA &amp; KLIEN KAMI —
-            </h3>
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-                <div class="bg-gray-100/80 rounded-xl p-4 text-center font-bold text-gray-600 border border-gray-200/50 hover:border-[#D32F2F] transition cursor-default">SPDA</div>
-                <div class="bg-gray-100/80 rounded-xl p-4 text-center font-bold text-gray-600 border border-gray-200/50 hover:border-[#D32F2F] transition cursor-default">SKK MIGAS</div>
-                <div class="bg-gray-100/80 rounded-xl p-4 text-center font-bold text-gray-600 border border-gray-200/50 hover:border-[#D32F2F] transition cursor-default">TotalEnergies</div>
-                <div class="bg-gray-100/80 rounded-xl p-4 text-center font-bold text-gray-600 border border-gray-200/50 hover:border-[#D32F2F] transition cursor-default">PERTAMINA</div>
-                <div class="bg-gray-100/80 rounded-xl p-4 text-center font-bold text-gray-600 border border-gray-200/50 hover:border-[#D32F2F] transition cursor-default">HALLIBURTON</div>
-                <div class="bg-gray-100/80 rounded-xl p-4 text-center font-bold text-gray-600 border border-gray-200/50 hover:border-[#D32F2F] transition cursor-default">ADSTA</div>
-            </div>
-
-            <div class="text-center mt-12">
-                <a href="#" class="gallery-link inline-flex items-center gap-2 text-sm font-medium text-gray-700 border border-gray-300 hover:border-[#D32F2F] rounded-full px-6 py-3 bg-white shadow-sm transition">
-                    <i class="fas fa-images text-[#D32F2F]"></i>
-                    Lihat Dokumentasi Pekerjaan Lapangan di Halaman Gallery Activity
-                    <i class="fas fa-arrow-right text-xs"></i>
-                </a>
             </div>
         </div>
     </section>
@@ -947,18 +981,18 @@
     </footer>
 
     <!-- ================================================================ -->
-    <!-- FLOATING BUTTONS                                                 -->
+    <!-- FLOATING ACTION BUTTONS (SATU CONTAINER)                         -->
     <!-- ================================================================ -->
-
-    <!-- Scroll To Top -->
-    <button id="scrollTopBtn" class="fixed bottom-20 right-4 md:right-6 bg-[#A23321] text-white p-3 rounded-full shadow-lg hover:bg-[#7d2a1d] transition z-40 w-12 h-12 flex items-center justify-center text-xl hidden">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <!-- WhatsApp Floating -->
-    <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="fixed bottom-4 right-4 md:right-6 bg-[#25D366] text-white p-3 rounded-full shadow-lg hover:scale-105 transition-transform z-40 w-14 h-14 flex items-center justify-center text-3xl">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+    <div class="fab-container">
+        <!-- WhatsApp (kiri) -->
+        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="fab-btn fab-wa" aria-label="Hubungi via WhatsApp" title="Hubungi via WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <!-- Scroll ke atas (kanan) -->
+        <button class="fab-btn fab-top hidden" id="scrollTopBtn" aria-label="Kembali ke atas" title="Kembali ke atas">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </div>
 
     <!-- ================================================================ -->
     <!-- MODAL POPUP                                                      -->
@@ -1028,7 +1062,7 @@
             });
 
             // ============================================================
-            // PORTFOLIO GRID
+            // PORTFOLIO GRID - menggunakan img/portfolio-{i}.jpg
             // ============================================================
             const portfolioGrid = document.getElementById('portfolioGrid');
             const modal = document.getElementById('modal');
@@ -1039,10 +1073,11 @@
 
             let cardsHTML = '';
             for (let i = 1; i <= 81; i++) {
-                if (i === 3 || i === 4) continue;
+                // Skip file 3, 4, 26, 27, 66 (tidak ada)
+                if (i === 3 || i === 4 || i === 26 || i === 27 || i === 66) continue;
                 cardsHTML += `
                         <div class="portfolio-card group relative overflow-hidden rounded-xl shadow-md bg-white border border-gray-200/80 hover:shadow-xl transition-shadow duration-300 cursor-pointer" onclick="openModal(${i})">
-                            <img src="images/portofolio-${i}.jpg" alt="Project ${i}" class="w-full h-64 object-cover bg-gray-200" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect width=%22400%22 height=%22300%22 fill=%22%23f3f4f6%22/%3E%3Ctext x=%2250%%22 y=%2250%%22 font-family=%22Inter, sans-serif%22 font-size=%2220%22 fill=%22%239ca3af%22 text-anchor=%22middle%22 dy=%22.3em%22%3EProject ${i}%3C/text%3E%3C/svg%3E';">
+                            <img src="img/portfolio-${i}.jpg" alt="Project ${i}" class="w-full h-64 object-cover bg-gray-200" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect width=%22400%22 height=%22300%22 fill=%22%23f3f4f6%22/%3E%3Ctext x=%2250%%22 y=%2250%%22 font-family=%22Inter, sans-serif%22 font-size=%2220%22 fill=%22%239ca3af%22 text-anchor=%22middle%22 dy=%22.3em%22%3EProject ${i}%3C/text%3E%3C/svg%3E';">
                             <div class="overlay absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 transition-opacity duration-300">
                                 <span class="text-white font-bold border border-white rounded-full px-5 py-2 text-sm tracking-wider hover:bg-white hover:text-black transition">View Project</span>
                             </div>
@@ -1055,7 +1090,7 @@
             // MODAL FUNCTIONS
             // ============================================================
             window.openModal = function(id) {
-                const imgSrc = `images/portofolio-${id}.jpg`;
+                const imgSrc = `img/portfolio-${id}.jpg`;
                 modalTitle.textContent = `Project ${id}`;
                 modalNumber.textContent = `Project #${id}`;
                 modalImage.src = imgSrc;
@@ -1087,10 +1122,10 @@
             });
 
             // ============================================================
-            // SCROLL TO TOP
+            // SCROLL TO TOP - toggle visibility (muncul saat scroll > 250px)
             // ============================================================
             function toggleScrollBtn() {
-                if (window.scrollY > 400) {
+                if (window.scrollY > 250) {
                     scrollBtn.classList.remove('hidden');
                 } else {
                     scrollBtn.classList.add('hidden');
@@ -1128,9 +1163,7 @@
                     filterSelect.value = value;
                 }
 
-                // Log filter yang dipilih (untuk demo)
                 console.log('Filter aktif:', value);
-                // Di sini Anda bisa menambahkan logika filtering portfolio
             }
 
             // Event listener untuk tabs

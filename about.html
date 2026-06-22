@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About - TMT</title>
 
+<!-- Font Awesome 6 (gratis) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
 <style>
 *{
     margin:0;
@@ -588,6 +591,64 @@ body{
 }
 
 /* ================================================================ */
+/* FLOATING ACTION BUTTONS - TAMBAHAN BARU                          */
+/* ================================================================ */
+.fab-container {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    z-index: 99999;
+    align-items: center;
+}
+
+.fab-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.fab-btn:hover {
+    transform: scale(1.05) translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.fab-whatsapp {
+    background-color: #25D366;
+}
+
+.fab-whatsapp:hover {
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+}
+
+.fab-top {
+    background-color: #B22222; /* warna merah bata perusahaan */
+}
+
+.fab-top:hover {
+    box-shadow: 0 8px 24px rgba(178, 34, 34, 0.4);
+}
+
+.fab-top.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(0.8);
+}
+
+/* ================================================================ */
 /* RESPONSIVE                                                       */
 /* ================================================================ */
 
@@ -740,6 +801,18 @@ body{
     .mobile-menu-panel a {
         font-size: 15px;
         padding: 11px 0;
+    }
+
+    /* Ukuran FAB di mobile */
+    .fab-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+    .fab-container {
+        bottom: 20px;
+        right: 20px;
+        gap: 10px;
     }
 }
 
@@ -898,6 +971,18 @@ body{
         font-size: 24px;
         top: 16px;
         right: 16px;
+    }
+
+    /* Ukuran FAB di mobile kecil */
+    .fab-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+    .fab-container {
+        bottom: 18px;
+        right: 18px;
+        gap: 10px;
     }
 }
 
@@ -1091,6 +1176,20 @@ body{
     </div>
 </footer>
 
+<!-- ================================================================ -->
+<!-- FLOATING ACTION BUTTONS (FAB) - TAMBAHAN                        -->
+<!-- ================================================================ -->
+<div class="fab-container" id="fabContainer">
+    <!-- Tombol WhatsApp (kiri) -->
+    <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="fab-btn fab-whatsapp" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <!-- Tombol Scroll ke Atas (kanan) -->
+    <button class="fab-btn fab-top hidden" id="scrollTopBtn" aria-label="Scroll ke atas">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+</div>
+
 <script>
 // ================================================================
 // MOBILE MENU
@@ -1133,6 +1232,32 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && mobilePanel.classList.contains('open')) {
         closeMenu();
     }
+});
+
+// ================================================================
+// SCROLL TO TOP BUTTON
+// ================================================================
+const scrollBtn = document.getElementById('scrollTopBtn');
+
+// Toggle visibility berdasarkan scroll
+function toggleScrollButton() {
+    if (window.scrollY > 250) {
+        scrollBtn.classList.remove('hidden');
+    } else {
+        scrollBtn.classList.add('hidden');
+    }
+}
+
+window.addEventListener('scroll', toggleScrollButton, { passive: true });
+window.addEventListener('load', toggleScrollButton);
+
+// Smooth scroll ke atas saat tombol diklik
+scrollBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
 });
 </script>
 

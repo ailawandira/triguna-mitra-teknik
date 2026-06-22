@@ -506,63 +506,6 @@
             background: #f8fafc;
         }
 
-        #scrollTopBtn {
-            position: fixed;
-            bottom: 80px;
-            right: 24px;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background-color: #A23321;
-            color: #fff;
-            border: none;
-            box-shadow: 0 4px 12px rgba(162, 51, 33, 0.4);
-            cursor: pointer;
-            font-size: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.3s ease, transform 0.2s ease, background-color 0.2s ease;
-            opacity: 0;
-            visibility: hidden;
-            z-index: 999;
-        }
-        #scrollTopBtn:hover {
-            background-color: #7d2a1d;
-            transform: scale(1.05);
-        }
-        #scrollTopBtn.visible {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        #whatsappFloat {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 1000;
-            width: 58px;
-            height: 58px;
-            border-radius: 50%;
-            background-color: #25D366;
-            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-        }
-        #whatsappFloat:hover {
-            transform: scale(1.08);
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.55);
-        }
-        #whatsappFloat i.fa-whatsapp {
-            font-size: 36px;
-            color: #fff;
-        }
-
         .stat-number {
             font-size: 2.5rem;
             font-weight: 700;
@@ -699,6 +642,62 @@
         }
 
         /* ================================================================ */
+        /* FLOATING ACTION BUTTONS - SATU CONTAINER                         */
+        /* ================================================================ */
+        .fab-container {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            display: flex;
+            flex-direction: row;
+            gap: 12px;
+            z-index: 99999;
+            align-items: center;
+        }
+
+        .fab-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .fab-wa {
+            background-color: #25D366;
+        }
+        .fab-wa:hover {
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+        }
+
+        .fab-top {
+            background-color: #B22222; /* Merah bata perusahaan */
+        }
+        .fab-top:hover {
+            box-shadow: 0 8px 24px rgba(178, 34, 34, 0.4);
+        }
+
+        .fab-top.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: scale(0.8);
+        }
+
+        /* ================================================================ */
         /* RESPONSIVE                                                       */
         /* ================================================================ */
 
@@ -775,21 +774,16 @@
                 max-height: 35px;
             }
 
-            #scrollTopBtn {
-                width: 42px;
-                height: 42px;
-                font-size: 18px;
-                bottom: 72px;
-                right: 16px;
+            /* Ukuran FAB di tablet */
+            .fab-btn {
+                width: 48px;
+                height: 48px;
+                font-size: 22px;
             }
-            #whatsappFloat {
-                width: 52px;
-                height: 52px;
-                bottom: 16px;
-                right: 16px;
-            }
-            #whatsappFloat i.fa-whatsapp {
-                font-size: 30px;
+            .fab-container {
+                bottom: 20px;
+                right: 20px;
+                gap: 10px;
             }
 
             .footer-grid {
@@ -880,6 +874,18 @@
             }
             .client-logo .logo-placeholder {
                 font-size: 0.7rem;
+            }
+
+            /* Ukuran FAB di mobile kecil */
+            .fab-btn {
+                width: 48px;
+                height: 48px;
+                font-size: 22px;
+            }
+            .fab-container {
+                bottom: 18px;
+                right: 18px;
+                gap: 10px;
             }
 
             .footer-grid {
@@ -1210,374 +1216,382 @@
     </footer>
 
     <!-- ================================================================ -->
-    <!-- FLOATING BUTTONS                                                 -->
+    <!-- FLOATING ACTION BUTTONS (SATU CONTAINER)                         -->
     <!-- ================================================================ -->
+    <div class="fab-container">
+        <!-- WhatsApp (kiri) -->
+        <a href="https://wa.me/6281234567890?text=Halo%20PT.%20Triguna%20Mitra%20Teknik"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="fab-btn fab-wa"
+           aria-label="Hubungi via WhatsApp"
+           title="Hubungi via WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <!-- Scroll ke atas (kanan) -->
+        <button class="fab-btn fab-top hidden" id="scrollTopBtn" aria-label="Kembali ke atas" title="Kembali ke atas">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </div>
 
-    <a id="whatsappFloat"
-    href="https://wa.me/6281234567890?text=Halo%20PT.%20Triguna%20Mitra%20Teknik"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Hubungi via WhatsApp"
-    title="Hubungi via WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-</a>
-
-<button id="scrollTopBtn" aria-label="Kembali ke atas" title="Kembali ke atas">
-    <i class="fas fa-arrow-up"></i>
-</button>
-
-<!-- ================================================================ -->
-<!-- MODAL                                                            -->
-<!-- ================================================================ -->
-<div id="projectModal" class="modal-overlay" onclick="closeModalOutside(event)">
-    <div class="modal-box relative" onclick="event.stopPropagation();">
-        <button class="modal-close" onclick="closeModal()" aria-label="Tutup">&times;</button>
-        <div class="modal-title" id="modalTitle">Kategori</div>
-        <div class="modal-sub" id="modalSub">Daftar proyek unggulan</div>
-        <ul class="modal-project-list" id="modalList">
-        </ul>
-        <div class="mt-4 text-xs text-gray-400 border-t border-gray-100 pt-3 text-right">
-            <i class="fas fa-chevron-right brand-red text-xs mr-1"></i> Klik di luar untuk menutup
+    <!-- ================================================================ -->
+    <!-- MODAL                                                            -->
+    <!-- ================================================================ -->
+    <div id="projectModal" class="modal-overlay" onclick="closeModalOutside(event)">
+        <div class="modal-box relative" onclick="event.stopPropagation();">
+            <button class="modal-close" onclick="closeModal()" aria-label="Tutup">&times;</button>
+            <div class="modal-title" id="modalTitle">Kategori</div>
+            <div class="modal-sub" id="modalSub">Daftar proyek unggulan</div>
+            <ul class="modal-project-list" id="modalList">
+            </ul>
+            <div class="mt-4 text-xs text-gray-400 border-t border-gray-100 pt-3 text-right">
+                <i class="fas fa-chevron-right brand-red text-xs mr-1"></i> Klik di luar untuk menutup
+            </div>
         </div>
     </div>
-</div>
 
-<!-- ================================================================ -->
-<!-- JAVASCRIPT                                                       -->
-<!-- ================================================================ -->
-<script>
-    (function() {
-        'use strict';
+    <!-- ================================================================ -->
+    <!-- JAVASCRIPT                                                       -->
+    <!-- ================================================================ -->
+    <script>
+        (function() {
+            'use strict';
 
-        // ============================================================
-        // MOBILE MENU
-        // ============================================================
-        const hamburgerBtn = document.getElementById('hamburgerBtn');
-        const mobilePanel = document.getElementById('mobilePanel');
-        const mobileOverlay = document.getElementById('mobileOverlay');
-        const closeMenuBtn = document.getElementById('closeMenuBtn');
+            // ============================================================
+            // MOBILE MENU
+            // ============================================================
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const mobilePanel = document.getElementById('mobilePanel');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            const closeMenuBtn = document.getElementById('closeMenuBtn');
 
-        function openMenu() {
-            mobilePanel.classList.add('open');
-            mobileOverlay.classList.add('active');
-            hamburgerBtn.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeMenu() {
-            mobilePanel.classList.remove('open');
-            mobileOverlay.classList.remove('active');
-            hamburgerBtn.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        hamburgerBtn.addEventListener('click', () => {
-            if (mobilePanel.classList.contains('open')) {
-                closeMenu();
-            } else {
-                openMenu();
+            function openMenu() {
+                mobilePanel.classList.add('open');
+                mobileOverlay.classList.add('active');
+                hamburgerBtn.classList.add('active');
+                document.body.style.overflow = 'hidden';
             }
-        });
 
-        closeMenuBtn.addEventListener('click', closeMenu);
-        mobileOverlay.addEventListener('click', closeMenu);
-
-        document.querySelectorAll('.mobile-menu-panel a').forEach(link => {
-            link.addEventListener('click', closeMenu);
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && mobilePanel.classList.contains('open')) {
-                closeMenu();
+            function closeMenu() {
+                mobilePanel.classList.remove('open');
+                mobileOverlay.classList.remove('active');
+                hamburgerBtn.classList.remove('active');
+                document.body.style.overflow = '';
             }
-        });
 
-        // ============================================================
-        // DATA PROYEK
-        // ============================================================
-        const projects = [
-            { no: 1, title: "Renewal Addres Hemming D80N", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2013 },
-            { no: 2, title: "Installasi Program Robot Cap Up UB/MB", po: "PT. LEAD ENGINEERING", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2013 },
-            { no: 3, title: "Washing Unit Machine", po: "PT. MORI PRESISI", place: "PT. KAWASAKI MOTOR INDONESIA", location: "JAKARTA", year: 2013 },
-            { no: 4, title: "Program and Design U/B Buffer #0 Robot", po: "PT. LEAD ENGINEERING", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2013 },
-            { no: 5, title: "Program and Design OK/NG Conveyor", po: "PT. PUTRA MAS TEKNIK", place: "PT. INKOASKU", location: "JAKARTA", year: 2013 },
-            { no: 6, title: "U/B Line Common Line Cap-UP", po: "PT. LEAD ENGINEERING", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2013 },
-            { no: 7, title: "Modification Pokayoke and Stamping Numbering", po: "PT. LEAD ENGINEERING", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2013 },
-            { no: 8, title: "Interlock Safety Door Casting Line", po: "PT. PUTRA MAS TEKNI", place: "PT. ASIAN ISUZU CASTING CENTER", location: "KARAWANG", year: 2013 },
-            { no: 9, title: "Program and Design Panel Back Door D40G", po: "PT. LEAD ENGINEERING", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2013 },
-            { no: 10, title: "Modification Sterilizer Palm Oven", po: "CV. MITRA TEKNIK SEJAHTERA", place: "PT. ASTRA ARGO LESTARI - ACEH PLANT", location: "ACEH", year: 2013 },
-            { no: 11, title: "Pokayoke Tightening System Engine Block Assy", po: "PT. DELTA JAYA PERKASA", place: "PT. ASTRA DAIHATSU MOTOR - ENGINE PLANT", location: "KARAWANG", year: 2014 },
-            { no: 12, title: "Renewal Panel Main Body Robot #6-#7 D40G", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2014 },
-            { no: 13, title: "Quenching Tank Cooling System", po: "PT. NETUREN IDONESIA", place: "PT. NETUREN INDONESIA", location: "BEKASI", year: 2014 },
-            { no: 14, title: "Additional Robot Interlock to Jig D40G Rear Body", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2014 },
-            { no: 15, title: "Magnetizing and Demagnetizing Crankshaft Machine", po: "PT. EKAPRASARANA ARYAGUNASATYA", place: "PT. METALART ASTRA INDONESIA", location: "KARAWANG", year: 2014 },
-            { no: 16, title: "MAgnetizing and Demagnetizing Forged Part Machine", po: "PT. EKAPRASARANA ARYAGUNASATYA", place: "PT. METALART ASTRA INDONESIA", location: "KARAWANG", year: 2014 },
-            { no: 17, title: "Installation Hemming D17D", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2014 },
-            { no: 18, title: "Program and Design Robot Cabin HKB", po: "PT. EKAPRASARANA ARYAGUNASATYA", place: "PT. HANYA KARYA BAHANA", location: "BEKASI", year: 2014 },
-            { no: 19, title: "Pokayoke Sensor and Modification Body Code WBS#2", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2015 },
-            { no: 20, title: "Programming and Design Auto Spot Gun MB#5", po: "PT. EKAPRASARANA ARYAGUNASATYA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2015 },
-            { no: 21, title: "Welding Counter System All Body Shop", po: "PT. NADESCO INDONESIA", place: "PT. NISSAN MOTOR INDONESIA", location: "KARAWANG", year: 2015 },
-            { no: 22, title: "Automatic Air Blow Ducting", po: "PT. PUTRA MAS TEKNIK", place: "PT. ASIAN ISUZU CASTING CENTE", location: "KARAWANG", year: 2015 },
-            { no: 23, title: "Programming and Wiring 4L45W SPM", po: "PT. NADESCO INDONESIA", place: "PT. TOKAI RIKA INDONESIA", location: "BEKASI", year: 2015 },
-            { no: 24, title: "Crusher Machine", po: "PT. PUTRA MAS TEKNIK", place: "PT. SANTOS JAYA ABADI", location: "KARAWANG", year: 2015 },
-            { no: 25, title: "Modification Rolling Machine", po: "PT. PMT PHOENIX INDONESIA", place: "PT. PMT PHOENIX INDONESIA", location: "BEKASI", year: 2015 },
-            { no: 26, title: "Programming and Wiring 800A", po: "PT. NADESCO INDONESIA", place: "PT. TOKAI RIKA INDONESIA", location: "BEKASI", year: 2015 },
-            { no: 27, title: "U/B Line Exclusive D30D", po: "PT. OKAYA INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2016 },
-            { no: 28, title: "Moving Machine Heattreatment", po: "PT. NETUREN IDONESIA", place: "PT. YKT GEAR", location: "KARAWANG", year: 2016 },
-            { no: 29, title: "Installation CGM Line Furnace Machine", po: "PT. NETUREN IDONESIA", place: "PT. MEIRA MANUFACTURING INDONESIA", location: "KARAWANG", year: 2016 },
-            { no: 30, title: "Robot Cabin Welding CO Dandory 2 Jig System", po: "PT. EKAPRASARANA ARYAGUNASATYA", place: "PT. HANYA KARYA BAHANA", location: "BEKASI", year: 2016 },
-            { no: 31, title: "Robot Cabin Welding CO Dandory 1 Jig System", po: "PT. EKAPRASARANA ARYAGUNASATYA", place: "PT. HANYA KARYA BAHANA", location: "BEKASI", year: 2016 },
-            { no: 32, title: "Robot Cabin Welding CO Curtain", po: "PT. GREENLAND METAL STAMPING INDONESIA", place: "PT. GREENLAND METAL STAMPING INDONESIA", location: "BEKASI", year: 2016 },
-            { no: 33, title: "Modification Hemming D17D to D21N Double Layer", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2016 },
-            { no: 34, title: "Modification Hemming D17D to D30D Single Layer", po: "PT. SHINKOH INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2016 },
-            { no: 35, title: "WWT Control Panel", po: "PT. MIYAKO ETECH INDONESIA", place: "PT. HIRUTA KOGYO INDONESIA", location: "KARAWANG", year: 2017 },
-            { no: 36, title: "Installation Electrical & Mechanical CED Boot Painting", po: "PT. OKAYA INDONESIA", place: "PT. HIRUTA KOGYO INDONESIA", location: "KARAWANG", year: 2017 },
-            { no: 37, title: "Hemming Line D14D", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2017 },
-            { no: 38, title: "Robot Tending Head Cylinder", po: "PT. NISSAN MOTOR INDONESIA", place: "PT. NISSAN MOTOR INDONESIA", location: "PURWAKARTA", year: 2017 },
-            { no: 39, title: "Wiring and Assembly Jig", po: "PT. NADESCO INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2017 },
-            { no: 40, title: "Installation Busbar System", po: "PT. CENTURY BATTERY INDONESIA", place: "PT. CENTURY BATTERY INDONESIA", location: "KARAWANG", year: 2017 },
-            { no: 41, title: "Robot Glue Spray Tufindo", po: "PT. MARUKA INDONESIA", place: "PT. TUFINDO NITTOKU AUTENEUM", location: "KARAWANG", year: 2017 },
-            { no: 42, title: "Installation LED Lamp Ware House", po: "PT. GAYA MOTOR", place: "PT. GAYA MOTOR", location: "JAKARTA", year: 2017 },
-            { no: 43, title: "Robot Spot Welding 3 Station Member Grandmax", po: "PT. GAYA MOTOR", place: "PT. GAYA MOTOR", location: "JAKARTA", year: 2017 },
-            { no: 44, title: "Electrical Building", po: "PT. KRIYA ERATAMA INTECH", place: "PT. KRIYA ERATAMA INTECH", location: "BEKASI", year: 2018 },
-            { no: 45, title: "Robot Handling Yutaka", po: "PT MARUKA INDONESIA", place: "PT. YUTAKA MANUFACTURING INDONESIA", location: "BEKASI", year: 2018 },
-            { no: 46, title: "Welding Counter System", po: "PT. NADESCO INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2018 },
-            { no: 47, title: "Robot Spot System", po: "PT. NADESCO INDONESIA", place: "PT. SEBASTIAN JAYA METAL", location: "BEKASI", year: 2018 },
-            { no: 48, title: "UB Exclusife D21N", po: "PT. KRIYA ERATAMA INTECH", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
-            { no: 49, title: "Electrical Outerline Hemming D14N", po: "PT. KRIYA ERATAMA INTECH", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
-            { no: 50, title: "Modification Hemming D30D and D17D", po: "PT. SHINKOH INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
-            { no: 51, title: "Capacity UP Hemming D17D", po: "PT. SHINKOH INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
-            { no: 52, title: "Capacity UP Hemming D17D", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "KARAWANG", year: 2019 },
-            { no: 53, title: "Modification Robot Handling MB#4", po: "PT. KRIYA ERATAMA INTECH", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
-            { no: 54, title: "Installatio Oven Heater", po: "PT. NETUREN IDONESIA", place: "PT. YAMAHA INDONESIA MOTOR MANUFACTURING", location: "KARAWANG", year: 2019 },
-            { no: 55, title: "Welding Counter Sentral Welding", po: "PT. NADESCO INDONESIA", place: "PT. NISSAN MOTOR INDONESIA", location: "PURWAKARTA", year: 2019 },
-            { no: 56, title: "Robot Handling Hub Front", po: "PT. UNGGUL SEMESTA", place: "PT. ASTRA HONDA MOTOR - PURWAKARTA PLANT", location: "PURWAKARTA", year: 2019 },
-            { no: 57, title: "Washing Machine Engine Block 4A9", po: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2019 },
-            { no: 58, title: "Engine Dot Marking 4A9", po: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2019 },
-            { no: 59, title: "Under Rear D55L", po: "PT. SHINKOH INDONESIA", place: "PERODUA MANUFACTRUING Sdn", location: "MALAYSIA", year: 2019 },
-            { no: 60, title: "Dash Cowl D55L", po: "PT. KRIYA ERATAMA INTECH", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
-            { no: 61, title: "Additional 2 Station Robot Stud", po: "PT. MARUKA INDONESIA", place: "PT. SEBASTIAN JAYA METAL", location: "BEKASI", year: 2019 },
-            { no: 62, title: "Hemming Double Layer D55L", po: "PT. SHINKOH INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
-            { no: 63, title: "T8N OP10, OP11, OP 12 RHLH PT HK Pati", po: "PT. SHINKOH INDONESIA", place: "PT. HK-PATI", location: "KARAWANG", year: 2019 },
-            { no: 64, title: "Electrical for Wiring Gripper PT. MMKI", po: "PT. SHINKOH INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2019 },
-            { no: 65, title: "Hemming Double Layer D26A", po: "PT. SHINKOH INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2020 },
-            { no: 66, title: "Hemming Single Layer 560", po: "PT. SHINKOH INDONESIA", place: "PT. TOYOTA MOTOR MANUFACTURING INDONESIA", location: "KARAWANG", year: 2020 },
-            { no: 67, title: "Side Member D26A", po: "PT. KRIYA ERATAMA INTECH", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2020 },
-            { no: 68, title: "Overhoul Robot K & M", po: "PT. NADESCO INDONESIA", place: "PT. SUZUKI INDOMOBIL MOTOR", location: "BEKASI", year: 2020 },
-            { no: 69, title: "3M0A Wiring Jig and System Modification PT. HK-Pat", po: "PT. SHINKOH INDONESIA", place: "PT. HK-PATI", location: "KARAWANG", year: 2020 },
-            { no: 70, title: "Under Rear D26A", po: "PT. SHINKOH INDONESIA", place: "PERODUA MANUFACTRUING Sdn", location: "MALAYSIA", year: 2021 },
-            { no: 71, title: "Additional Camera Dot Marking 4A9", po: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2021 },
-            { no: 72, title: "Repari HMI Balaraja Plant", po: "PT. RINNAI INDONESIA", place: "PT. RINNAI INDONESIA", location: "TANGGERANG", year: 2021 },
-            { no: 73, title: "Electrical Modification Roof D26A", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2021 },
-            { no: 74, title: "Servo Press Hub D40D", po: "PT. MENARA TERUS MAKMUR", place: "PT. MENARA TERUS MAKMUR", location: "BEKASI", year: 2021 },
-            { no: 75, title: "Robot Laser Marking Sheet", po: "PT. OKAYA INDONESIA", place: "PT. JFE STEEL GALVANIZING INDONESIA", location: "BEKASI", year: 2021 },
-            { no: 76, title: "Replacing Electrical Hanger ADM SAP", po: "PT. ADIBUANA SURYA PERKASA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2021 },
-            { no: 77, title: "D26A Hemming Line And Outer Line", po: "PT. SHINKOH INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2021 },
-            { no: 78, title: "Installation New Area Y4L Front Floor", po: "PT. NADESCO INDONESIA", place: "PT. SUZUKI INDOMOBIL MOTOR", location: "BEKASI", year: 2021 },
-            { no: 79, title: "Installation Utility Power, Air and Water Piping", po: "PT. INDONESIA THAI SUMMIT AUTO", place: "PT. INDONESIA THAI SUMMIT AUTO", location: "KARAWANG", year: 2021 },
-            { no: 80, title: "Automation Tool Lifter Broaching", po: "PT. MENARA TERUS MAKMUR", place: "PT. MENARA TERUS MAKMUR", location: "BEKASI", year: 2022 },
-            { no: 81, title: "Relayout Y4L Line Sub Assy", po: "PT. ADIBUANA SURYA PERKASA", place: "PT. SUZUKI INDOMOBIL MOTOR", location: "BEKASI", year: 2022 },
-            { no: 82, title: "Installation D74A Small Side Member", po: "PT. ASTRA DAIHATSU MOTOR", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2022 },
-            { no: 83, title: "Install Robot Handling Press 2000T", po: "PT. NADESCO INDONESIA", place: "PT. SUZUKI INDOMOBIL MOTOR", location: "BEKASI", year: 2022 },
-            { no: 84, title: "Install Robot UBS UBC Painting", po: "PT. ENGINEERING SOLUTION AUTOMATION", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2022 },
-            { no: 85, title: "Modifification Skid MD Line", po: "PT. ISUZU ASIAN MOTOR INDONESIA", place: "PT. ISUZU ASIAN MOTOR INDONESIA", location: "KARAWANG", year: 2022 },
-            { no: 86, title: "Centralized Oil Filling", po: "PT. ISUZU ASIAN MOTOR INDONESIA", place: "PT. ISUZU ASIAN MOTOR INDONESIA", location: "KARAWANG", year: 2023 },
-            { no: 87, title: "Service Part Pallet SL", po: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2023 },
-            { no: 88, title: "Modifikasi Hanger Side Body Expander", po: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2023 },
-            { no: 89, title: "Replacement Auto Conveyor Transfer MB#1", po: "PT. ASTRA DAIHATSU MOTOR", place: "PT. ASTRA DAIHATSU MOTOR", location: "JAKARTA", year: 2023 },
-            { no: 90, title: "Relayout Robot YHA Line", po: "PT. NADESCO INDONESIA", place: "PT. SUZUKI INDOMOBIL MOTOR", location: "BEKASI", year: 2023 }
-        ];
-
-        const clients = [
-            { name: "DAIHATSU", logo: "img/client-1.png" },
-            { name: "NISSAN", logo: "img/client-2.png" },
-            { name: "MITSUBISHI", logo: "img/client-3.png" },
-            { name: "ISUZU", logo: "img/client-4.png" },
-            { name: "CM", logo: "img/client-5.png" },
-            { name: "SUZUKI", logo: "img/client-6.png" },
-            { name: "HK-PATI", logo: "img/client-7.png" },
-            { name: "AHM", logo: "img/client-8.png" },
-            { name: "NADESCO", logo: "img/client-9.png" },
-            { name: "IEXC", logo: "img/client-10.png" },
-            { name: "TAMAN-RIPENART", logo: "img/client-11.png" },
-            { name: "SPC", logo: "img/client-12.png" },
-            { name: "OPINS", logo: "img/client-13.png" },
-            { name: "PSI", logo: "img/client-14.png" },
-            { name: "OKAYA", logo: "img/client-15.png" },
-            { name: "KEI", logo: "img/client-16.png" },
-            { name: "MARUKA", logo: "img/client-17.png" },
-            { name: "TSUBACO", logo: "img/client-18.png" },
-            { name: "RINNAI", logo: "img/client-19.png" },
-            { name: "SANTOSJA", logo: "img/client-20.png" },
-            { name: "SHARP", logo: "img/client-21.png" },
-            { name: "NABATI", logo: "img/client-22.png" },
-            { name: "GLICO", logo: "img/client-23.png" },
-            { name: "POMI", logo: "img/client-24.png" },
-            { name: "PLN", logo: "img/client-25.png" },
-            { name: "PERTAMINA", logo: "img/client-26.png" }
-        ];
-
-        const rowsPerPage = 10;
-        let currentPage = 1;
-        const totalPages = Math.ceil(projects.length / rowsPerPage);
-
-        const tableBody = document.getElementById('tableBody');
-        const paginationInfo = document.getElementById('paginationInfo');
-        const paginationControls = document.getElementById('paginationControls');
-        const clientContainer = document.getElementById('clientLogosContainer');
-
-        function renderClients() {
-            let html = '';
-            clients.forEach(client => {
-                html += `
-                    <div class="client-logo">
-                        <img src="${client.logo}" alt="${client.name}" title="${client.name}" 
-                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                        <span class="logo-placeholder" style="display:none;">${client.name}</span>
-                    </div>
-                `;
-            });
-            clientContainer.innerHTML = html;
-        }
-
-        function renderTable(page) {
-            const start = (page - 1) * rowsPerPage;
-            const end = Math.min(start + rowsPerPage, projects.length);
-            const pageData = projects.slice(start, end);
-
-            let html = '';
-            pageData.forEach(p => {
-                html += `
-                        <tr>
-                            <td class="font-medium">${p.no}</td>
-                            <td>${p.title}</td>
-                            <td>${p.po}</td>
-                            <td>${p.place}</td>
-                            <td>${p.location}</td>
-                            <td>${p.year}</td>
-                        </tr>
-                    `;
-            });
-            tableBody.innerHTML = html;
-
-            paginationInfo.textContent = `Menampilkan ${start+1}-${end} dari ${projects.length} data`;
-            renderPagination(page);
-        }
-
-        function renderPagination(current) {
-            let btns = '';
-            btns += `<button class="pagination-btn ${current === 1 ? 'disabled' : ''}" onclick="changePage(${current - 1})" ${current === 1 ? 'disabled' : ''}>‹</button>`;
-
-            for (let i = 1; i <= totalPages; i++) {
-                if (i === current) {
-                    btns += `<button class="pagination-btn active" disabled>${i}</button>`;
+            hamburgerBtn.addEventListener('click', () => {
+                if (mobilePanel.classList.contains('open')) {
+                    closeMenu();
                 } else {
-                    btns += `<button class="pagination-btn" onclick="changePage(${i})">${i}</button>`;
+                    openMenu();
+                }
+            });
+
+            closeMenuBtn.addEventListener('click', closeMenu);
+            mobileOverlay.addEventListener('click', closeMenu);
+
+            document.querySelectorAll('.mobile-menu-panel a').forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobilePanel.classList.contains('open')) {
+                    closeMenu();
+                }
+            });
+
+            // ============================================================
+            // DATA PROYEK
+            // ============================================================
+            const projects = [
+                { no: 1, title: "Renewal Addres Hemming D80N", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2013 },
+                { no: 2, title: "Installasi Program Robot Cap Up UB/MB", po: "PT. LEAD ENGINEERING", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2013 },
+                { no: 3, title: "Washing Unit Machine", po: "PT. MORI PRESISI", place: "PT. KAWASAKI MOTOR INDONESIA", location: "JAKARTA", year: 2013 },
+                { no: 4, title: "Program and Design U/B Buffer #0 Robot", po: "PT. LEAD ENGINEERING", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2013 },
+                { no: 5, title: "Program and Design OK/NG Conveyor", po: "PT. PUTRA MAS TEKNIK", place: "PT. INKOASKU", location: "JAKARTA", year: 2013 },
+                { no: 6, title: "U/B Line Common Line Cap-UP", po: "PT. LEAD ENGINEERING", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2013 },
+                { no: 7, title: "Modification Pokayoke and Stamping Numbering", po: "PT. LEAD ENGINEERING", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2013 },
+                { no: 8, title: "Interlock Safety Door Casting Line", po: "PT. PUTRA MAS TEKNI", place: "PT. ASIAN ISUZU CASTING CENTER", location: "KARAWANG", year: 2013 },
+                { no: 9, title: "Program and Design Panel Back Door D40G", po: "PT. LEAD ENGINEERING", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2013 },
+                { no: 10, title: "Modification Sterilizer Palm Oven", po: "CV. MITRA TEKNIK SEJAHTERA", place: "PT. ASTRA ARGO LESTARI - ACEH PLANT", location: "ACEH", year: 2013 },
+                { no: 11, title: "Pokayoke Tightening System Engine Block Assy", po: "PT. DELTA JAYA PERKASA", place: "PT. ASTRA DAIHATSU MOTOR - ENGINE PLANT", location: "KARAWANG", year: 2014 },
+                { no: 12, title: "Renewal Panel Main Body Robot #6-#7 D40G", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2014 },
+                { no: 13, title: "Quenching Tank Cooling System", po: "PT. NETUREN IDONESIA", place: "PT. NETUREN INDONESIA", location: "BEKASI", year: 2014 },
+                { no: 14, title: "Additional Robot Interlock to Jig D40G Rear Body", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2014 },
+                { no: 15, title: "Magnetizing and Demagnetizing Crankshaft Machine", po: "PT. EKAPRASARANA ARYAGUNASATYA", place: "PT. METALART ASTRA INDONESIA", location: "KARAWANG", year: 2014 },
+                { no: 16, title: "MAgnetizing and Demagnetizing Forged Part Machine", po: "PT. EKAPRASARANA ARYAGUNASATYA", place: "PT. METALART ASTRA INDONESIA", location: "KARAWANG", year: 2014 },
+                { no: 17, title: "Installation Hemming D17D", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2014 },
+                { no: 18, title: "Program and Design Robot Cabin HKB", po: "PT. EKAPRASARANA ARYAGUNASATYA", place: "PT. HANYA KARYA BAHANA", location: "BEKASI", year: 2014 },
+                { no: 19, title: "Pokayoke Sensor and Modification Body Code WBS#2", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2015 },
+                { no: 20, title: "Programming and Design Auto Spot Gun MB#5", po: "PT. EKAPRASARANA ARYAGUNASATYA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2015 },
+                { no: 21, title: "Welding Counter System All Body Shop", po: "PT. NADESCO INDONESIA", place: "PT. NISSAN MOTOR INDONESIA", location: "KARAWANG", year: 2015 },
+                { no: 22, title: "Automatic Air Blow Ducting", po: "PT. PUTRA MAS TEKNIK", place: "PT. ASIAN ISUZU CASTING CENTE", location: "KARAWANG", year: 2015 },
+                { no: 23, title: "Programming and Wiring 4L45W SPM", po: "PT. NADESCO INDONESIA", place: "PT. TOKAI RIKA INDONESIA", location: "BEKASI", year: 2015 },
+                { no: 24, title: "Crusher Machine", po: "PT. PUTRA MAS TEKNIK", place: "PT. SANTOS JAYA ABADI", location: "KARAWANG", year: 2015 },
+                { no: 25, title: "Modification Rolling Machine", po: "PT. PMT PHOENIX INDONESIA", place: "PT. PMT PHOENIX INDONESIA", location: "BEKASI", year: 2015 },
+                { no: 26, title: "Programming and Wiring 800A", po: "PT. NADESCO INDONESIA", place: "PT. TOKAI RIKA INDONESIA", location: "BEKASI", year: 2015 },
+                { no: 27, title: "U/B Line Exclusive D30D", po: "PT. OKAYA INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2016 },
+                { no: 28, title: "Moving Machine Heattreatment", po: "PT. NETUREN IDONESIA", place: "PT. YKT GEAR", location: "KARAWANG", year: 2016 },
+                { no: 29, title: "Installation CGM Line Furnace Machine", po: "PT. NETUREN IDONESIA", place: "PT. MEIRA MANUFACTURING INDONESIA", location: "KARAWANG", year: 2016 },
+                { no: 30, title: "Robot Cabin Welding CO Dandory 2 Jig System", po: "PT. EKAPRASARANA ARYAGUNASATYA", place: "PT. HANYA KARYA BAHANA", location: "BEKASI", year: 2016 },
+                { no: 31, title: "Robot Cabin Welding CO Dandory 1 Jig System", po: "PT. EKAPRASARANA ARYAGUNASATYA", place: "PT. HANYA KARYA BAHANA", location: "BEKASI", year: 2016 },
+                { no: 32, title: "Robot Cabin Welding CO Curtain", po: "PT. GREENLAND METAL STAMPING INDONESIA", place: "PT. GREENLAND METAL STAMPING INDONESIA", location: "BEKASI", year: 2016 },
+                { no: 33, title: "Modification Hemming D17D to D21N Double Layer", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2016 },
+                { no: 34, title: "Modification Hemming D17D to D30D Single Layer", po: "PT. SHINKOH INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2016 },
+                { no: 35, title: "WWT Control Panel", po: "PT. MIYAKO ETECH INDONESIA", place: "PT. HIRUTA KOGYO INDONESIA", location: "KARAWANG", year: 2017 },
+                { no: 36, title: "Installation Electrical & Mechanical CED Boot Painting", po: "PT. OKAYA INDONESIA", place: "PT. HIRUTA KOGYO INDONESIA", location: "KARAWANG", year: 2017 },
+                { no: 37, title: "Hemming Line D14D", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2017 },
+                { no: 38, title: "Robot Tending Head Cylinder", po: "PT. NISSAN MOTOR INDONESIA", place: "PT. NISSAN MOTOR INDONESIA", location: "PURWAKARTA", year: 2017 },
+                { no: 39, title: "Wiring and Assembly Jig", po: "PT. NADESCO INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2017 },
+                { no: 40, title: "Installation Busbar System", po: "PT. CENTURY BATTERY INDONESIA", place: "PT. CENTURY BATTERY INDONESIA", location: "KARAWANG", year: 2017 },
+                { no: 41, title: "Robot Glue Spray Tufindo", po: "PT. MARUKA INDONESIA", place: "PT. TUFINDO NITTOKU AUTENEUM", location: "KARAWANG", year: 2017 },
+                { no: 42, title: "Installation LED Lamp Ware House", po: "PT. GAYA MOTOR", place: "PT. GAYA MOTOR", location: "JAKARTA", year: 2017 },
+                { no: 43, title: "Robot Spot Welding 3 Station Member Grandmax", po: "PT. GAYA MOTOR", place: "PT. GAYA MOTOR", location: "JAKARTA", year: 2017 },
+                { no: 44, title: "Electrical Building", po: "PT. KRIYA ERATAMA INTECH", place: "PT. KRIYA ERATAMA INTECH", location: "BEKASI", year: 2018 },
+                { no: 45, title: "Robot Handling Yutaka", po: "PT MARUKA INDONESIA", place: "PT. YUTAKA MANUFACTURING INDONESIA", location: "BEKASI", year: 2018 },
+                { no: 46, title: "Welding Counter System", po: "PT. NADESCO INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2018 },
+                { no: 47, title: "Robot Spot System", po: "PT. NADESCO INDONESIA", place: "PT. SEBASTIAN JAYA METAL", location: "BEKASI", year: 2018 },
+                { no: 48, title: "UB Exclusife D21N", po: "PT. KRIYA ERATAMA INTECH", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
+                { no: 49, title: "Electrical Outerline Hemming D14N", po: "PT. KRIYA ERATAMA INTECH", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
+                { no: 50, title: "Modification Hemming D30D and D17D", po: "PT. SHINKOH INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
+                { no: 51, title: "Capacity UP Hemming D17D", po: "PT. SHINKOH INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
+                { no: 52, title: "Capacity UP Hemming D17D", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "KARAWANG", year: 2019 },
+                { no: 53, title: "Modification Robot Handling MB#4", po: "PT. KRIYA ERATAMA INTECH", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
+                { no: 54, title: "Installatio Oven Heater", po: "PT. NETUREN IDONESIA", place: "PT. YAMAHA INDONESIA MOTOR MANUFACTURING", location: "KARAWANG", year: 2019 },
+                { no: 55, title: "Welding Counter Sentral Welding", po: "PT. NADESCO INDONESIA", place: "PT. NISSAN MOTOR INDONESIA", location: "PURWAKARTA", year: 2019 },
+                { no: 56, title: "Robot Handling Hub Front", po: "PT. UNGGUL SEMESTA", place: "PT. ASTRA HONDA MOTOR - PURWAKARTA PLANT", location: "PURWAKARTA", year: 2019 },
+                { no: 57, title: "Washing Machine Engine Block 4A9", po: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2019 },
+                { no: 58, title: "Engine Dot Marking 4A9", po: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2019 },
+                { no: 59, title: "Under Rear D55L", po: "PT. SHINKOH INDONESIA", place: "PERODUA MANUFACTRUING Sdn", location: "MALAYSIA", year: 2019 },
+                { no: 60, title: "Dash Cowl D55L", po: "PT. KRIYA ERATAMA INTECH", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
+                { no: 61, title: "Additional 2 Station Robot Stud", po: "PT. MARUKA INDONESIA", place: "PT. SEBASTIAN JAYA METAL", location: "BEKASI", year: 2019 },
+                { no: 62, title: "Hemming Double Layer D55L", po: "PT. SHINKOH INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
+                { no: 63, title: "T8N OP10, OP11, OP 12 RHLH PT HK Pati", po: "PT. SHINKOH INDONESIA", place: "PT. HK-PATI", location: "KARAWANG", year: 2019 },
+                { no: 64, title: "Electrical for Wiring Gripper PT. MMKI", po: "PT. SHINKOH INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2019 },
+                { no: 65, title: "Hemming Double Layer D26A", po: "PT. SHINKOH INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2020 },
+                { no: 66, title: "Hemming Single Layer 560", po: "PT. SHINKOH INDONESIA", place: "PT. TOYOTA MOTOR MANUFACTURING INDONESIA", location: "KARAWANG", year: 2020 },
+                { no: 67, title: "Side Member D26A", po: "PT. KRIYA ERATAMA INTECH", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2020 },
+                { no: 68, title: "Overhoul Robot K & M", po: "PT. NADESCO INDONESIA", place: "PT. SUZUKI INDOMOBIL MOTOR", location: "BEKASI", year: 2020 },
+                { no: 69, title: "3M0A Wiring Jig and System Modification PT. HK-Pat", po: "PT. SHINKOH INDONESIA", place: "PT. HK-PATI", location: "KARAWANG", year: 2020 },
+                { no: 70, title: "Under Rear D26A", po: "PT. SHINKOH INDONESIA", place: "PERODUA MANUFACTRUING Sdn", location: "MALAYSIA", year: 2021 },
+                { no: 71, title: "Additional Camera Dot Marking 4A9", po: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2021 },
+                { no: 72, title: "Repari HMI Balaraja Plant", po: "PT. RINNAI INDONESIA", place: "PT. RINNAI INDONESIA", location: "TANGGERANG", year: 2021 },
+                { no: 73, title: "Electrical Modification Roof D26A", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2021 },
+                { no: 74, title: "Servo Press Hub D40D", po: "PT. MENARA TERUS MAKMUR", place: "PT. MENARA TERUS MAKMUR", location: "BEKASI", year: 2021 },
+                { no: 75, title: "Robot Laser Marking Sheet", po: "PT. OKAYA INDONESIA", place: "PT. JFE STEEL GALVANIZING INDONESIA", location: "BEKASI", year: 2021 },
+                { no: 76, title: "Replacing Electrical Hanger ADM SAP", po: "PT. ADIBUANA SURYA PERKASA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2021 },
+                { no: 77, title: "D26A Hemming Line And Outer Line", po: "PT. SHINKOH INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2021 },
+                { no: 78, title: "Installation New Area Y4L Front Floor", po: "PT. NADESCO INDONESIA", place: "PT. SUZUKI INDOMOBIL MOTOR", location: "BEKASI", year: 2021 },
+                { no: 79, title: "Installation Utility Power, Air and Water Piping", po: "PT. INDONESIA THAI SUMMIT AUTO", place: "PT. INDONESIA THAI SUMMIT AUTO", location: "KARAWANG", year: 2021 },
+                { no: 80, title: "Automation Tool Lifter Broaching", po: "PT. MENARA TERUS MAKMUR", place: "PT. MENARA TERUS MAKMUR", location: "BEKASI", year: 2022 },
+                { no: 81, title: "Relayout Y4L Line Sub Assy", po: "PT. ADIBUANA SURYA PERKASA", place: "PT. SUZUKI INDOMOBIL MOTOR", location: "BEKASI", year: 2022 },
+                { no: 82, title: "Installation D74A Small Side Member", po: "PT. ASTRA DAIHATSU MOTOR", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2022 },
+                { no: 83, title: "Install Robot Handling Press 2000T", po: "PT. NADESCO INDONESIA", place: "PT. SUZUKI INDOMOBIL MOTOR", location: "BEKASI", year: 2022 },
+                { no: 84, title: "Install Robot UBS UBC Painting", po: "PT. ENGINEERING SOLUTION AUTOMATION", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2022 },
+                { no: 85, title: "Modifification Skid MD Line", po: "PT. ISUZU ASIAN MOTOR INDONESIA", place: "PT. ISUZU ASIAN MOTOR INDONESIA", location: "KARAWANG", year: 2022 },
+                { no: 86, title: "Centralized Oil Filling", po: "PT. ISUZU ASIAN MOTOR INDONESIA", place: "PT. ISUZU ASIAN MOTOR INDONESIA", location: "KARAWANG", year: 2023 },
+                { no: 87, title: "Service Part Pallet SL", po: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2023 },
+                { no: 88, title: "Modifikasi Hanger Side Body Expander", po: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2023 },
+                { no: 89, title: "Replacement Auto Conveyor Transfer MB#1", po: "PT. ASTRA DAIHATSU MOTOR", place: "PT. ASTRA DAIHATSU MOTOR", location: "JAKARTA", year: 2023 },
+                { no: 90, title: "Relayout Robot YHA Line", po: "PT. NADESCO INDONESIA", place: "PT. SUZUKI INDOMOBIL MOTOR", location: "BEKASI", year: 2023 }
+            ];
+
+            const clients = [
+                { name: "DAIHATSU", logo: "img/client-1.png" },
+                { name: "NISSAN", logo: "img/client-2.png" },
+                { name: "MITSUBISHI", logo: "img/client-3.png" },
+                { name: "ISUZU", logo: "img/client-4.png" },
+                { name: "CM", logo: "img/client-5.png" },
+                { name: "SUZUKI", logo: "img/client-6.png" },
+                { name: "HK-PATI", logo: "img/client-7.png" },
+                { name: "AHM", logo: "img/client-8.png" },
+                { name: "NADESCO", logo: "img/client-9.png" },
+                { name: "IEXC", logo: "img/client-10.png" },
+                { name: "TAMAN-RIPENART", logo: "img/client-11.png" },
+                { name: "SPC", logo: "img/client-12.png" },
+                { name: "OPINS", logo: "img/client-13.png" },
+                { name: "PSI", logo: "img/client-14.png" },
+                { name: "OKAYA", logo: "img/client-15.png" },
+                { name: "KEI", logo: "img/client-16.png" },
+                { name: "MARUKA", logo: "img/client-17.png" },
+                { name: "TSUBACO", logo: "img/client-18.png" },
+                { name: "RINNAI", logo: "img/client-19.png" },
+                { name: "SANTOSJA", logo: "img/client-20.png" },
+                { name: "SHARP", logo: "img/client-21.png" },
+                { name: "NABATI", logo: "img/client-22.png" },
+                { name: "GLICO", logo: "img/client-23.png" },
+                { name: "POMI", logo: "img/client-24.png" },
+                { name: "PLN", logo: "img/client-25.png" },
+                { name: "PERTAMINA", logo: "img/client-26.png" }
+            ];
+
+            const rowsPerPage = 10;
+            let currentPage = 1;
+            const totalPages = Math.ceil(projects.length / rowsPerPage);
+
+            const tableBody = document.getElementById('tableBody');
+            const paginationInfo = document.getElementById('paginationInfo');
+            const paginationControls = document.getElementById('paginationControls');
+            const clientContainer = document.getElementById('clientLogosContainer');
+
+            function renderClients() {
+                let html = '';
+                clients.forEach(client => {
+                    html += `
+                        <div class="client-logo">
+                            <img src="${client.logo}" alt="${client.name}" title="${client.name}" 
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                            <span class="logo-placeholder" style="display:none;">${client.name}</span>
+                        </div>
+                    `;
+                });
+                clientContainer.innerHTML = html;
+            }
+
+            function renderTable(page) {
+                const start = (page - 1) * rowsPerPage;
+                const end = Math.min(start + rowsPerPage, projects.length);
+                const pageData = projects.slice(start, end);
+
+                let html = '';
+                pageData.forEach(p => {
+                    html += `
+                            <tr>
+                                <td class="font-medium">${p.no}</td>
+                                <td>${p.title}</td>
+                                <td>${p.po}</td>
+                                <td>${p.place}</td>
+                                <td>${p.location}</td>
+                                <td>${p.year}</td>
+                            </tr>
+                        `;
+                });
+                tableBody.innerHTML = html;
+
+                paginationInfo.textContent = `Menampilkan ${start+1}-${end} dari ${projects.length} data`;
+                renderPagination(page);
+            }
+
+            function renderPagination(current) {
+                let btns = '';
+                btns += `<button class="pagination-btn ${current === 1 ? 'disabled' : ''}" onclick="changePage(${current - 1})" ${current === 1 ? 'disabled' : ''}>‹</button>`;
+
+                for (let i = 1; i <= totalPages; i++) {
+                    if (i === current) {
+                        btns += `<button class="pagination-btn active" disabled>${i}</button>`;
+                    } else {
+                        btns += `<button class="pagination-btn" onclick="changePage(${i})">${i}</button>`;
+                    }
+                }
+
+                btns += `<button class="pagination-btn ${current === totalPages ? 'disabled' : ''}" onclick="changePage(${current + 1})" ${current === totalPages ? 'disabled' : ''}>›</button>`;
+
+                paginationControls.innerHTML = btns;
+            }
+
+            window.changePage = function(page) {
+                if (page < 1 || page > totalPages) return;
+                currentPage = page;
+                renderTable(currentPage);
+                document.querySelector('.project-table').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+
+            const modalOverlay = document.getElementById('projectModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalSub = document.getElementById('modalSub');
+            const modalList = document.getElementById('modalList');
+
+            const categoryData = {
+                otomasi: {
+                    title: 'Otomasi dan Sistem Produksi',
+                    items: ['PLC untuk Mesin Packing', 'PLC untuk Mesin Forming', 'PLC untuk Mesin Centering', 'Pemasangan MCC']
+                },
+                robotik: {
+                    title: 'Robotik dan Material Handling',
+                    items: ['Lengan Robot 6 Axis', 'Sistem Pick and Place', 'Otomasi Palletizing', 'AGV (Automated Guided Vehicle)']
+                },
+                mekanikal: {
+                    title: 'Mekanikal, Elektrikal, dan Energi',
+                    items: ['Instalasi Panel Listrik', 'Sistem Energi Terbarukan', 'Kontrol Sistem Hidrolik', 'Audit Energi Industri']
+                },
+                sipil: {
+                    title: 'Sipil dan Konstruksi',
+                    items: ['Konstruksi Gedung Industri', 'Pembangunan Jalan Akses', 'Pondasi Mesin Berat', 'Struktur Baja & Beton']
+                },
+                smartgreen: {
+                    title: 'Smart Green System',
+                    items: ['Sistem Smart Building', 'Panel Surya Atap', 'Pengolahan Limbah Industri', 'Efisiensi Energi Gedung']
+                }
+            };
+
+            window.openModal = function(categoryKey) {
+                const data = categoryData[categoryKey];
+                if (!data) return;
+
+                modalTitle.textContent = data.title;
+                modalSub.textContent = 'Daftar proyek unggulan dalam kategori ini';
+
+                modalList.innerHTML = '';
+                data.items.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    modalList.appendChild(li);
+                });
+
+                modalOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            };
+
+            window.closeModal = function() {
+                modalOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            };
+
+            window.closeModalOutside = function(event) {
+                if (event.target === modalOverlay) {
+                    closeModal();
+                }
+            };
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+
+            // ============================================================
+            // SCROLL TO TOP - toggle visibility (muncul saat scroll > 250px)
+            // ============================================================
+            const scrollBtn = document.getElementById('scrollTopBtn');
+
+            function toggleScrollBtn() {
+                if (window.scrollY > 250) {
+                    scrollBtn.classList.remove('hidden');
+                } else {
+                    scrollBtn.classList.add('hidden');
                 }
             }
 
-            btns += `<button class="pagination-btn ${current === totalPages ? 'disabled' : ''}" onclick="changePage(${current + 1})" ${current === totalPages ? 'disabled' : ''}>›</button>`;
+            window.addEventListener('scroll', toggleScrollBtn, { passive: true });
+            window.addEventListener('load', toggleScrollBtn);
 
-            paginationControls.innerHTML = btns;
-        }
-
-        window.changePage = function(page) {
-            if (page < 1 || page > totalPages) return;
-            currentPage = page;
-            renderTable(currentPage);
-            document.querySelector('.project-table').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        };
-
-        const modalOverlay = document.getElementById('projectModal');
-        const modalTitle = document.getElementById('modalTitle');
-        const modalSub = document.getElementById('modalSub');
-        const modalList = document.getElementById('modalList');
-
-        const categoryData = {
-            otomasi: {
-                title: 'Otomasi dan Sistem Produksi',
-                items: ['PLC untuk Mesin Packing', 'PLC untuk Mesin Forming', 'PLC untuk Mesin Centering', 'Pemasangan MCC']
-            },
-            robotik: {
-                title: 'Robotik dan Material Handling',
-                items: ['Lengan Robot 6 Axis', 'Sistem Pick and Place', 'Otomasi Palletizing', 'AGV (Automated Guided Vehicle)']
-            },
-            mekanikal: {
-                title: 'Mekanikal, Elektrikal, dan Energi',
-                items: ['Instalasi Panel Listrik', 'Sistem Energi Terbarukan', 'Kontrol Sistem Hidrolik', 'Audit Energi Industri']
-            },
-            sipil: {
-                title: 'Sipil dan Konstruksi',
-                items: ['Konstruksi Gedung Industri', 'Pembangunan Jalan Akses', 'Pondasi Mesin Berat', 'Struktur Baja & Beton']
-            },
-            smartgreen: {
-                title: 'Smart Green System',
-                items: ['Sistem Smart Building', 'Panel Surya Atap', 'Pengolahan Limbah Industri', 'Efisiensi Energi Gedung']
-            }
-        };
-
-        window.openModal = function(categoryKey) {
-            const data = categoryData[categoryKey];
-            if (!data) return;
-
-            modalTitle.textContent = data.title;
-            modalSub.textContent = 'Daftar proyek unggulan dalam kategori ini';
-
-            modalList.innerHTML = '';
-            data.items.forEach(item => {
-                const li = document.createElement('li');
-                li.textContent = item;
-                modalList.appendChild(li);
+            scrollBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
             });
 
-            modalOverlay.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        };
+            // ============================================================
+            // INISIALISASI
+            // ============================================================
+            renderTable(1);
+            renderClients();
 
-        window.closeModal = function() {
-            modalOverlay.classList.remove('active');
-            document.body.style.overflow = '';
-        };
+            console.log('Project List page loaded. Total projects: ' + projects.length);
 
-        window.closeModalOutside = function(event) {
-            if (event.target === modalOverlay) {
-                closeModal();
-            }
-        };
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
-                closeModal();
-            }
-        });
-
-        const scrollBtn = document.getElementById('scrollTopBtn');
-
-        function toggleScrollBtn() {
-            if (window.scrollY > 400) {
-                scrollBtn.classList.add('visible');
-            } else {
-                scrollBtn.classList.remove('visible');
-            }
-        }
-
-        window.addEventListener('scroll', toggleScrollBtn, { passive: true });
-        window.addEventListener('load', toggleScrollBtn);
-
-        scrollBtn.addEventListener('click', function() {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-
-        renderTable(1);
-        renderClients();
-
-        console.log('Project List page loaded. Total projects: ' + projects.length);
-
-    })();
-</script>
+        })();
+    </script>
 
 </body>
 </html>
