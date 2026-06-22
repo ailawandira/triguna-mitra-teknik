@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | PT. Triguna Mitra Teknik</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Helvetica', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafafa;
+            color: #1e1e1e;
+            scroll-behavior: smooth;
+            padding-top: 70px;
+        }
+
+        /* ================================================================ */
+        /* NAVBAR                                                           */
+        /* ================================================================ */
+        .navbar {
+            width: 100%;
+            height: 70px;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            border-bottom: 1px solid #e5e5e5;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #B22222;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #000;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a.active {
+            color: #B22222;
+        }
+
+        .nav-menu a.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 100%;
+            height: 2px;
+            background: #B22222;
+        }
+
+        .nav-menu a:hover {
+            color: #B22222;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: #B22222;
+            transition: 0.3s;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+            background: none;
+            border: none;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background: #333;
+            border-radius: 3px;
+            transition: 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .mobile-menu-panel {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            max-width: 80%;
+            height: 100%;
+            background: #fff;
+            z-index: 999;
+            padding: 80px 30px 30px 30px;
+            transition: right 0.3s ease;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+
+        .mobile-menu-panel.open {
+            right: 0;
+        }
+
+        .mobile-menu-panel a {
+            display: block;
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            transition: color 0.3s;
+        }
+
+        .mobile-menu-panel a:hover {
+            color: #B22222;
+        }
+
+        .mobile-menu-panel a.active {
+            color: #B22222;
+            font-weight: 600;
+        }
+
+        .mobile-menu-panel .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 28px;
+            color: #999;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: color 0.3s;
+        }
+
+        .mobile-menu-panel .close-btn:hover {
+            color: #B22222;
+        }
+
+        /* ================================================================ */
+        /* FOOTER                                                           */
+        /* ================================================================ */
+        .tmt-luxury-footer {
+            background: #111622;
+            width: 100%;
+            padding: 90px 0 0 0;
+            margin-top: 100px;
+            color: #94a3b8;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tmt-luxury-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #B22222 0%, #ff4d4d 50%, #B22222 100%);
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+            gap: 60px;
+        }
+
+        .footer-brand .footer-logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 22px;
+            letter-spacing: -0.5px;
+        }
+
+        .footer-brand .footer-logo span {
+            color: #B22222;
+        }
+
+        .footer-brand .footer-tagline {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '.';
+            color: #B22222;
+            font-size: 1.5rem;
+            line-height: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 14px;
+        }
+
+        .footer-links li a {
+            text-decoration: none;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .footer-links li a:hover {
+            color: #ff4d4d;
+            padding-left: 8px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        .social-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: #94a3b8;
+            transition: all 0.4s ease;
+        }
+
+        .social-icon:hover {
+            background: #B22222;
+            border-color: #B22222;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(178, 34, 34, 0.35);
+        }
+
+        .social-icon:hover svg {
+            fill: #ffffff;
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 80px auto 0 auto;
+            padding: 30px 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .footer-bottom p:last-child {
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #94a3b8;
+            font-size: 0.8rem;
+        }
+
+        /* ================================================================ */
+        /* PORTFOLIO STYLES                                                 */
+        /* ================================================================ */
+        #scrollTopBtn {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        #scrollTopBtn.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .portfolio-card .overlay {
+            transition: opacity 0.3s ease;
+        }
+        .portfolio-card:hover .overlay {
+            opacity: 1;
+        }
+        .portfolio-card img {
+            transition: transform 0.5s ease;
+        }
+        .portfolio-card:hover img {
+            transform: scale(1.05);
+        }
+
+        #modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        #modal.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #modal .modal-content {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        #modal.hidden .modal-content {
+            transform: scale(0.95);
+            opacity: 0;
+        }
+
+        .gallery-link {
+            transition: all 0.3s ease;
+        }
+        .gallery-link:hover {
+            color: #D32F2F;
+            border-color: #D32F2F;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ================================================================ */
+        /* FILTER KATEGORI - MODEL BARU (DROPDOWN + TABS RESPONSIVE)       */
+        /* ================================================================ */
+        .filter-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-label i {
+            color: #D32F2F;
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #64748b;
+            background: transparent;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            color: #D32F2F;
+            background-color: #FEF2F2;
+            border-color: rgba(211, 50, 47, 0.15);
+        }
+
+        .filter-btn.active {
+            background-color: #D32F2F;
+            color: white;
+            border-color: #D32F2F;
+            box-shadow: 0 4px 15px rgba(211, 50, 47, 0.3);
+        }
+
+        .filter-btn.active:hover {
+            background-color: #B71C1C;
+            border-color: #B71C1C;
+            box-shadow: 0 4px 20px rgba(211, 50, 47, 0.4);
+        }
+
+        /* Filter Dropdown untuk Mobile */
+        .filter-select-wrapper {
+            display: none;
+            position: relative;
+            width: 100%;
+        }
+
+        .filter-select-wrapper select {
+            width: 100%;
+            padding: 12px 18px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e293b;
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            font-family: inherit;
+        }
+
+        .filter-select-wrapper select:focus {
+            outline: none;
+            border-color: #D32F2F;
+            box-shadow: 0 0 0 4px rgba(211, 50, 47, 0.1);
+        }
+
+        .filter-select-wrapper select option {
+            padding: 10px;
+        }
+
+        .filter-select-wrapper::after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            pointer-events: none;
+            font-size: 0.8rem;
+        }
+
+        /* ================================================================ */
+        /* RESPONSIVE                                                       */
+        /* ================================================================ */
+
+        @media (max-width: 1024px) {
+            .navbar {
+                padding: 0 30px;
+            }
+            .nav-menu {
+                gap: 20px;
+            }
+            .nav-menu a {
+                font-size: 14px;
+            }
+            .footer-grid {
+                grid-template-columns: 1.6fr 1fr 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 20px;
+                height: 60px;
+            }
+            .logo {
+                font-size: 16px;
+            }
+            .nav-menu {
+                display: none;
+            }
+            .hamburger {
+                display: flex;
+            }
+
+            body {
+                padding-top: 60px;
+            }
+
+            /* Filter menjadi dropdown di mobile */
+            .filter-tabs {
+                display: none;
+            }
+
+            .filter-select-wrapper {
+                display: block;
+            }
+
+            .filter-wrapper {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .filter-label {
+                font-size: 0.75rem;
+                justify-content: center;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+                padding: 0 20px;
+            }
+            .footer-brand .footer-tagline {
+                font-size: 0.85rem;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+                padding: 20px 20px;
+                margin-top: 40px;
+            }
+            .footer-bottom p:last-child {
+                font-size: 0.7rem;
+            }
+
+            .mobile-menu-panel {
+                width: 280px;
+                padding: 70px 20px 20px 20px;
+            }
+            .mobile-menu-panel a {
+                font-size: 15px;
+                padding: 11px 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            #scrollTopBtn {
+                width: 42px;
+                height: 42px;
+                font-size: 18px;
+                bottom: 72px;
+                right: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 0 12px;
+                height: 55px;
+            }
+            .logo {
+                font-size: 13px;
+            }
+            .hamburger span {
+                width: 22px;
+                height: 2.5px;
+            }
+
+            body {
+                padding-top: 55px;
+            }
+
+            .filter-select-wrapper select {
+                padding: 10px 14px;
+                font-size: 0.8rem;
+                border-radius: 10px;
+            }
+
+            .filter-label {
+                font-size: 0.7rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding: 0 15px;
+            }
+            .footer-brand .footer-logo {
+                font-size: 20px;
+            }
+            .footer-brand .footer-tagline {
+                font-size: 0.8rem;
+                margin-bottom: 20px;
+            }
+            .footer-col h4 {
+                font-size: 0.8rem;
+                margin-bottom: 18px;
+            }
+            .footer-links li {
+                margin-bottom: 10px;
+            }
+            .footer-links li a {
+                font-size: 0.85rem;
+            }
+            .footer-socials {
+                gap: 8px;
+            }
+            .social-icon {
+                width: 36px;
+                height: 36px;
+            }
+            .social-icon svg {
+                width: 16px;
+                height: 16px;
+            }
+            .footer-bottom {
+                padding: 15px 15px;
+                font-size: 0.75rem;
+                margin-top: 30px;
+            }
+
+            .mobile-menu-panel {
+                width: 260px;
+                padding: 60px 18px 18px 18px;
+            }
+            .mobile-menu-panel a {
+                font-size: 14px;
+                padding: 10px 0;
+            }
+            .mobile-menu-panel .close-btn {
+                font-size: 24px;
+                top: 16px;
+                right: 16px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .logo {
+                font-size: 11px;
+            }
+            .hamburger span {
+                width: 20px;
+                height: 2px;
+            }
+            .mobile-menu-panel {
+                width: 230px;
+                padding: 55px 15px 15px 15px;
+            }
+            .mobile-menu-panel a {
+                font-size: 13px;
+                padding: 8px 0;
+            }
+            .filter-select-wrapper select {
+                padding: 8px 12px;
+                font-size: 0.75rem;
+            }
+        }
+
+        /* Tampilan filter tabs untuk tablet (768px - 1024px) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .filter-tabs {
+                gap: 6px;
+            }
+            .filter-btn {
+                padding: 6px 14px;
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================================================================ -->
+    <!-- NAVBAR                                                           -->
+    <!-- ================================================================ -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            PT. Triguna Mitra Teknik
+        </a>
+        <div class="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="portfolio.html" class="active">Portfolio</a>
+            <a href="project-list.html">Project List</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu-panel" id="mobilePanel">
+        <button class="close-btn" id="closeMenuBtn">&times;</button>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html" class="active">Portfolio</a>
+        <a href="project-list.html">Project List</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- HERO SECTION                                                     -->
+    <!-- ================================================================ -->
+    <section class="bg-[#F9FAFB] py-12 md:py-20 border-b border-gray-200/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold text-gray-800 tracking-tight">
+                Portfolio Sistem Otomasi
+            </h1>
+            <p class="text-gray-600 mt-2 text-base md:text-lg font-medium">
+                Automation System Partner
+            </p>
+            <div class="mt-4 text-sm text-gray-400 flex items-center justify-center gap-2">
+                <a href="#" class="hover:text-gray-600 transition">Home</a>
+                <span>/</span>
+                <span class="text-[#D32F2F] font-medium">Portfolio</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- FILTER KATEGORI - MODEL BARU                                    -->
+    <!-- ================================================================ -->
+    <section class="border-b border-gray-200/60 bg-white py-4 md:py-6 sticky top-16 md:top-20 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="filter-wrapper">
+                <span class="filter-label">
+                    <i class="fas fa-sliders-h"></i> Kategori
+                </span>
+                
+                <!-- Tabs Desktop -->
+                <div class="filter-tabs" id="filterTabs">
+                    <button class="filter-btn active" data-filter="all">ALL</button>
+                    <button class="filter-btn" data-filter="factory">FACTORY AUTOMATION</button>
+                    <button class="filter-btn" data-filter="building">BUILDING & CONSTRUCTION</button>
+                    <button class="filter-btn" data-filter="calibration">CALIBRATION & INSPECTION</button>
+                    <button class="filter-btn" data-filter="maintenance">MAINTENANCE OPERATION</button>
+                    <button class="filter-btn" data-filter="manpower">MAN POWER SUPPLIES</button>
+                </div>
+
+                <!-- Dropdown Mobile -->
+                <div class="filter-select-wrapper">
+                    <select id="filterSelect">
+                        <option value="all">All Categories</option>
+                        <option value="factory">Factory Automation</option>
+                        <option value="building">Building & Construction</option>
+                        <option value="calibration">Calibration & Inspection</option>
+                        <option value="maintenance">Maintenance Operation</option>
+                        <option value="manpower">Man Power Supplies</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- GRID PORTFOLIO                                                   -->
+    <!-- ================================================================ -->
+    <section class="bg-gray-50/50 py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Cards akan digenerate oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- COMPANY PERFORMANCE & STATS                                      -->
+    <!-- ================================================================ -->
+    <section class="bg-white border-y border-gray-200/60 py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div>
+                    <div class="text-4xl md:text-5xl font-extrabold text-gray-800">14</div>
+                    <div class="text-gray-500 font-medium mt-1">Tahun Pengalaman</div>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-extrabold text-gray-800">700+</div>
+                    <div class="text-gray-500 font-medium mt-1">Proyek Selesai</div>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-extrabold text-gray-800">102+</div>
+                    <div class="text-gray-500 font-medium mt-1">Mitra Aktif</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- CLIENT LOGOS SECTION                                             -->
+    <!-- ================================================================ -->
+    <section class="py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-center text-sm uppercase tracking-wider text-gray-400 font-semibold mb-8">
+                — MITRA &amp; KLIEN KAMI —
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+                <div class="bg-gray-100/80 rounded-xl p-4 text-center font-bold text-gray-600 border border-gray-200/50 hover:border-[#D32F2F] transition cursor-default">SPDA</div>
+                <div class="bg-gray-100/80 rounded-xl p-4 text-center font-bold text-gray-600 border border-gray-200/50 hover:border-[#D32F2F] transition cursor-default">SKK MIGAS</div>
+                <div class="bg-gray-100/80 rounded-xl p-4 text-center font-bold text-gray-600 border border-gray-200/50 hover:border-[#D32F2F] transition cursor-default">TotalEnergies</div>
+                <div class="bg-gray-100/80 rounded-xl p-4 text-center font-bold text-gray-600 border border-gray-200/50 hover:border-[#D32F2F] transition cursor-default">PERTAMINA</div>
+                <div class="bg-gray-100/80 rounded-xl p-4 text-center font-bold text-gray-600 border border-gray-200/50 hover:border-[#D32F2F] transition cursor-default">HALLIBURTON</div>
+                <div class="bg-gray-100/80 rounded-xl p-4 text-center font-bold text-gray-600 border border-gray-200/50 hover:border-[#D32F2F] transition cursor-default">ADSTA</div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#" class="gallery-link inline-flex items-center gap-2 text-sm font-medium text-gray-700 border border-gray-300 hover:border-[#D32F2F] rounded-full px-6 py-3 bg-white shadow-sm transition">
+                    <i class="fas fa-images text-[#D32F2F]"></i>
+                    Lihat Dokumentasi Pekerjaan Lapangan di Halaman Gallery Activity
+                    <i class="fas fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- FOOTER                                                           -->
+    <!-- ================================================================ -->
+    <footer class="tmt-luxury-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">PT. Triguna Mitra <span>Teknik</span></a>
+                <p class="footer-tagline">Over 10 years of industrial expertise, delivering elite guidance and high-precision execution in Mechanical Electrical Installation and Industrial Automation Systems.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon">
+                        <svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Approach</a></li>
+                    <li><a href="#">Corporate Site Map</a></li>
+                    <li><a href="#">Accessibility</a></li>
+                    <li><a href="#">Factory Facilities</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Solutions</h4>
+                <ul class="footer-links">
+                    <li><a href="#">System Automation</a></li>
+                    <li><a href="#">Electrical Component Part</a></li>
+                    <li><a href="#">Mechanical Installation</a></li>
+                    <li><a href="#">Heavy Machine Tooling</a></li>
+                    <li><a href="#">Industrial Control Panel</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Digital Industries</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Mechanical Engineering</a></li>
+                    <li><a href="#">Industrial Automation</a></li>
+                    <li><a href="#">Power Generation Systems</a></li>
+                    <li><a href="#">Automotive Manufacturing</a></li>
+                    <li><a href="#">Building Infrastructure</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 PT. Triguna Mitra Teknik. All Rights Reserved.</p>
+            <p>Automation System Partner</p>
+        </div>
+    </footer>
+
+    <!-- ================================================================ -->
+    <!-- FLOATING BUTTONS                                                 -->
+    <!-- ================================================================ -->
+
+    <!-- Scroll To Top -->
+    <button id="scrollTopBtn" class="fixed bottom-20 right-4 md:right-6 bg-[#A23321] text-white p-3 rounded-full shadow-lg hover:bg-[#7d2a1d] transition z-40 w-12 h-12 flex items-center justify-center text-xl hidden">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- WhatsApp Floating -->
+    <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="fixed bottom-4 right-4 md:right-6 bg-[#25D366] text-white p-3 rounded-full shadow-lg hover:scale-105 transition-transform z-40 w-14 h-14 flex items-center justify-center text-3xl">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ================================================================ -->
+    <!-- MODAL POPUP                                                      -->
+    <!-- ================================================================ -->
+    <div id="modal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 hidden">
+        <div class="modal-content bg-white rounded-xl max-w-2xl w-full p-6 md:p-8 relative shadow-2xl transform transition-all">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-3xl leading-none focus:outline-none">
+                &times;
+            </button>
+
+            <h2 id="modalTitle" class="text-2xl font-bold text-gray-800 mb-1">Project Title</h2>
+            <p id="modalNumber" class="text-sm text-gray-500 mb-4">Project #0</p>
+            <div class="rounded-lg overflow-hidden border border-gray-200 bg-gray-100">
+                <img id="modalImage" src="" alt="Project Image" class="w-full h-auto object-cover">
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- JAVASCRIPT                                                       -->
+    <!-- ================================================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ============================================================
+            // MOBILE MENU
+            // ============================================================
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const mobilePanel = document.getElementById('mobilePanel');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            const closeMenuBtn = document.getElementById('closeMenuBtn');
+
+            function openMenu() {
+                mobilePanel.classList.add('open');
+                mobileOverlay.classList.add('active');
+                hamburgerBtn.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMenu() {
+                mobilePanel.classList.remove('open');
+                mobileOverlay.classList.remove('active');
+                hamburgerBtn.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            hamburgerBtn.addEventListener('click', () => {
+                if (mobilePanel.classList.contains('open')) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+
+            closeMenuBtn.addEventListener('click', closeMenu);
+            mobileOverlay.addEventListener('click', closeMenu);
+
+            document.querySelectorAll('.mobile-menu-panel a').forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobilePanel.classList.contains('open')) {
+                    closeMenu();
+                }
+            });
+
+            // ============================================================
+            // PORTFOLIO GRID
+            // ============================================================
+            const portfolioGrid = document.getElementById('portfolioGrid');
+            const modal = document.getElementById('modal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalNumber = document.getElementById('modalNumber');
+            const modalImage = document.getElementById('modalImage');
+            const scrollBtn = document.getElementById('scrollTopBtn');
+
+            let cardsHTML = '';
+            for (let i = 1; i <= 81; i++) {
+                if (i === 3 || i === 4) continue;
+                cardsHTML += `
+                        <div class="portfolio-card group relative overflow-hidden rounded-xl shadow-md bg-white border border-gray-200/80 hover:shadow-xl transition-shadow duration-300 cursor-pointer" onclick="openModal(${i})">
+                            <img src="images/portofolio-${i}.jpg" alt="Project ${i}" class="w-full h-64 object-cover bg-gray-200" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect width=%22400%22 height=%22300%22 fill=%22%23f3f4f6%22/%3E%3Ctext x=%2250%%22 y=%2250%%22 font-family=%22Inter, sans-serif%22 font-size=%2220%22 fill=%22%239ca3af%22 text-anchor=%22middle%22 dy=%22.3em%22%3EProject ${i}%3C/text%3E%3C/svg%3E';">
+                            <div class="overlay absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 transition-opacity duration-300">
+                                <span class="text-white font-bold border border-white rounded-full px-5 py-2 text-sm tracking-wider hover:bg-white hover:text-black transition">View Project</span>
+                            </div>
+                        </div>
+                    `;
+            }
+            portfolioGrid.innerHTML = cardsHTML;
+
+            // ============================================================
+            // MODAL FUNCTIONS
+            // ============================================================
+            window.openModal = function(id) {
+                const imgSrc = `images/portofolio-${id}.jpg`;
+                modalTitle.textContent = `Project ${id}`;
+                modalNumber.textContent = `Project #${id}`;
+                modalImage.src = imgSrc;
+                modalImage.alt = `Project ${id}`;
+                modalImage.onerror = function() {
+                    this.onerror = null;
+                    this.src =
+                        `data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22%3E%3Crect width=%22800%22 height=%22600%22 fill=%22%23f3f4f6%22/%3E%3Ctext x=%2250%%22 y=%2250%%22 font-family=%22Inter, sans-serif%22 font-size=%2230%22 fill=%22%239ca3af%22 text-anchor=%22middle%22 dy=%22.3em%22%3EProject ${id}%3C/text%3E%3C/svg%3E`;
+                };
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            };
+
+            window.closeModal = function() {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            };
+
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+
+            // ============================================================
+            // SCROLL TO TOP
+            // ============================================================
+            function toggleScrollBtn() {
+                if (window.scrollY > 400) {
+                    scrollBtn.classList.remove('hidden');
+                } else {
+                    scrollBtn.classList.add('hidden');
+                }
+            }
+
+            window.addEventListener('scroll', toggleScrollBtn, { passive: true });
+            window.addEventListener('load', toggleScrollBtn);
+
+            scrollBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // ============================================================
+            // FILTER BUTTONS - MODEL BARU (Tabs + Dropdown Sync)
+            // ============================================================
+            const filterTabs = document.querySelectorAll('.filter-btn');
+            const filterSelect = document.getElementById('filterSelect');
+
+            // Fungsi untuk mengaktifkan filter
+            function setActiveFilter(value) {
+                // Update tabs
+                filterTabs.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.filter === value) {
+                        btn.classList.add('active');
+                    }
+                });
+
+                // Update dropdown
+                if (filterSelect) {
+                    filterSelect.value = value;
+                }
+
+                // Log filter yang dipilih (untuk demo)
+                console.log('Filter aktif:', value);
+                // Di sini Anda bisa menambahkan logika filtering portfolio
+            }
+
+            // Event listener untuk tabs
+            filterTabs.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const filterValue = this.dataset.filter;
+                    setActiveFilter(filterValue);
+                });
+            });
+
+            // Event listener untuk dropdown
+            if (filterSelect) {
+                filterSelect.addEventListener('change', function() {
+                    const filterValue = this.value;
+                    setActiveFilter(filterValue);
+                });
+            }
+
+            // Set default active (ALL)
+            setActiveFilter('all');
+
+            console.log('Portfolio page loaded successfully!');
+
+        })();
+    </script>
+
+</body>
+</html>

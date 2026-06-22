@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project List | PT. Triguna Mitra Teknik</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Helvetica', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafafa;
+            color: #1e1e1e;
+            scroll-behavior: smooth;
+            padding-top: 70px;
+        }
+
+        /* ================================================================ */
+        /* NAVBAR                                                           */
+        /* ================================================================ */
+        .navbar {
+            width: 100%;
+            height: 70px;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            border-bottom: 1px solid #e5e5e5;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #B22222;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #000;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a.active {
+            color: #B22222;
+        }
+
+        .nav-menu a.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 100%;
+            height: 2px;
+            background: #B22222;
+        }
+
+        .nav-menu a:hover {
+            color: #B22222;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: #B22222;
+            transition: 0.3s;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+            background: none;
+            border: none;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background: #333;
+            border-radius: 3px;
+            transition: 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .mobile-menu-panel {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            max-width: 80%;
+            height: 100%;
+            background: #fff;
+            z-index: 999;
+            padding: 80px 30px 30px 30px;
+            transition: right 0.3s ease;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+
+        .mobile-menu-panel.open {
+            right: 0;
+        }
+
+        .mobile-menu-panel a {
+            display: block;
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            transition: color 0.3s;
+        }
+
+        .mobile-menu-panel a:hover {
+            color: #B22222;
+        }
+
+        .mobile-menu-panel a.active {
+            color: #B22222;
+            font-weight: 600;
+        }
+
+        .mobile-menu-panel .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 28px;
+            color: #999;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: color 0.3s;
+        }
+
+        .mobile-menu-panel .close-btn:hover {
+            color: #B22222;
+        }
+
+        /* ================================================================ */
+        /* FOOTER                                                           */
+        /* ================================================================ */
+        .tmt-luxury-footer {
+            background: #111622;
+            width: 100%;
+            padding: 90px 0 0 0;
+            margin-top: 100px;
+            color: #94a3b8;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tmt-luxury-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #B22222 0%, #ff4d4d 50%, #B22222 100%);
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+            gap: 60px;
+        }
+
+        .footer-brand .footer-logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 22px;
+            letter-spacing: -0.5px;
+        }
+
+        .footer-brand .footer-logo span {
+            color: #B22222;
+        }
+
+        .footer-brand .footer-tagline {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '.';
+            color: #B22222;
+            font-size: 1.5rem;
+            line-height: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 14px;
+        }
+
+        .footer-links li a {
+            text-decoration: none;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .footer-links li a:hover {
+            color: #ff4d4d;
+            padding-left: 8px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        .social-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: #94a3b8;
+            transition: all 0.4s ease;
+        }
+
+        .social-icon:hover {
+            background: #B22222;
+            border-color: #B22222;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(178, 34, 34, 0.35);
+        }
+
+        .social-icon:hover svg {
+            fill: #ffffff;
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 80px auto 0 auto;
+            padding: 30px 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .footer-bottom p:last-child {
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #94a3b8;
+            font-size: 0.8rem;
+        }
+
+        /* ================================================================ */
+        /* PROJECT LIST STYLES                                              */
+        /* ================================================================ */
+        .brand-red {
+            color: #D32F2F;
+        }
+
+        .category-card {
+            background: #ffffff;
+            border-radius: 1rem;
+            padding: 1.75rem 1.25rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f0f0f0;
+            transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.25s ease;
+            cursor: pointer;
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+        .category-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.10);
+            border-color: #D32F2F;
+        }
+        .category-card .icon-wrap {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #fef2f2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #D32F2F;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+        .category-card:hover .icon-wrap {
+            background: #D32F2F;
+            color: #fff;
+            transform: scale(1.05);
+        }
+        .category-card .cat-title {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #1e293b;
+            line-height: 1.4;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+            padding: 1.5rem;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-box {
+            background: #ffffff;
+            border-radius: 1.25rem;
+            max-width: 500px;
+            width: 100%;
+            padding: 2rem 2rem 2.25rem;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+            transform: scale(0.92) translateY(20px);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+            opacity: 0;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .modal-overlay.active .modal-box {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+        .modal-close {
+            position: absolute;
+            top: 0.75rem;
+            right: 1rem;
+            font-size: 1.75rem;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: color 0.2s ease, transform 0.2s ease;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+        .modal-close:hover {
+            color: #D32F2F;
+            transform: rotate(90deg);
+        }
+        .modal-box .modal-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+            padding-right: 2rem;
+        }
+        .modal-box .modal-sub {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid #eef2f6;
+            padding-bottom: 0.75rem;
+        }
+        .modal-project-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .modal-project-list li {
+            padding: 0.7rem 0.75rem 0.7rem 2.5rem;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.95rem;
+            color: #1e293b;
+            position: relative;
+            transition: background 0.15s ease;
+            border-radius: 0.5rem;
+        }
+        .modal-project-list li:last-child {
+            border-bottom: none;
+        }
+        .modal-project-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0.5rem;
+            color: #D32F2F;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .modal-project-list li:hover {
+            background: #f8fafc;
+        }
+
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 80px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #A23321;
+            color: #fff;
+            border: none;
+            box-shadow: 0 4px 12px rgba(162, 51, 33, 0.4);
+            cursor: pointer;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s ease, transform 0.2s ease, background-color 0.2s ease;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+        }
+        #scrollTopBtn:hover {
+            background-color: #7d2a1d;
+            transform: scale(1.05);
+        }
+        #scrollTopBtn.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #whatsappFloat {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background-color: #25D366;
+            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+        #whatsappFloat:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.55);
+        }
+        #whatsappFloat i.fa-whatsapp {
+            font-size: 36px;
+            color: #fff;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.1;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 500;
+            margin-top: 0.15rem;
+        }
+
+        .client-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border-radius: 0.75rem;
+            padding: 0.75rem 0.5rem;
+            border: 1px solid #eef2f6;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+            min-height: 80px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            overflow: hidden;
+        }
+        .client-logo:hover {
+            border-color: #D32F2F;
+            box-shadow: 0 4px 16px rgba(211, 50, 47, 0.08);
+            transform: translateY(-2px);
+        }
+        .client-logo img {
+            max-width: 100%;
+            max-height: 50px;
+            object-fit: contain;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: filter 0.3s ease, opacity 0.3s ease;
+        }
+        .client-logo:hover img {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+        .client-logo .logo-placeholder {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1e293b;
+            letter-spacing: 0.3px;
+        }
+
+        .project-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        .project-table thead th {
+            background-color: #D32F2F;
+            color: #fff;
+            padding: 0.75rem 0.5rem;
+            text-align: left;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .project-table tbody td {
+            padding: 0.65rem 0.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            vertical-align: middle;
+        }
+        .project-table tbody tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+        .project-table tbody tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        .pagination-btn {
+            padding: 0.4rem 0.9rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            background: #fff;
+            color: #374151;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .pagination-btn:hover:not(.disabled) {
+            background: #D32F2F;
+            color: #fff;
+            border-color: #D32F2F;
+        }
+        .pagination-btn.active {
+            background: #D32F2F;
+            color: #fff;
+            border-color: #D32F2F;
+        }
+        .pagination-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .fade-in-up {
+            animation: fadeUp 0.8s ease forwards;
+        }
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-box::-webkit-scrollbar {
+            width: 4px;
+        }
+        .modal-box::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        .modal-box::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 8px;
+        }
+        .modal-box::-webkit-scrollbar-thumb:hover {
+            background: #b0b4ba;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* ================================================================ */
+        /* RESPONSIVE                                                       */
+        /* ================================================================ */
+
+        @media (max-width: 1024px) {
+            .navbar {
+                padding: 0 30px;
+            }
+            .nav-menu {
+                gap: 20px;
+            }
+            .nav-menu a {
+                font-size: 14px;
+            }
+            .footer-grid {
+                grid-template-columns: 1.6fr 1fr 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 20px;
+                height: 60px;
+            }
+            .logo {
+                font-size: 16px;
+            }
+            .nav-menu {
+                display: none;
+            }
+            .hamburger {
+                display: flex;
+            }
+
+            body {
+                padding-top: 60px;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .category-card {
+                padding: 1.25rem 0.75rem;
+            }
+            .category-card .icon-wrap {
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
+            }
+
+            .modal-box {
+                padding: 1.5rem;
+                margin: 0.5rem;
+            }
+
+            .project-table {
+                font-size: 0.75rem;
+            }
+            .project-table thead th,
+            .project-table tbody td {
+                padding: 0.4rem 0.3rem;
+            }
+
+            .client-logo {
+                min-height: 60px;
+                padding: 0.5rem;
+            }
+            .client-logo img {
+                max-height: 35px;
+            }
+
+            #scrollTopBtn {
+                width: 42px;
+                height: 42px;
+                font-size: 18px;
+                bottom: 72px;
+                right: 16px;
+            }
+            #whatsappFloat {
+                width: 52px;
+                height: 52px;
+                bottom: 16px;
+                right: 16px;
+            }
+            #whatsappFloat i.fa-whatsapp {
+                font-size: 30px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+                padding: 0 20px;
+            }
+            .footer-brand .footer-tagline {
+                font-size: 0.85rem;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+                padding: 20px 20px;
+                margin-top: 40px;
+            }
+            .footer-bottom p:last-child {
+                font-size: 0.7rem;
+            }
+
+            .mobile-menu-panel {
+                width: 280px;
+                padding: 70px 20px 20px 20px;
+            }
+            .mobile-menu-panel a {
+                font-size: 15px;
+                padding: 11px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 0 12px;
+                height: 55px;
+            }
+            .logo {
+                font-size: 13px;
+            }
+            .hamburger span {
+                width: 22px;
+                height: 2.5px;
+            }
+
+            body {
+                padding-top: 55px;
+            }
+
+            .hero-title {
+                font-size: 1.5rem;
+            }
+
+            .stat-number {
+                font-size: 1.8rem;
+            }
+
+            .category-card {
+                padding: 1rem 0.5rem;
+            }
+            .category-card .icon-wrap {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+            .category-card .cat-title {
+                font-size: 0.85rem;
+            }
+
+            .project-table {
+                font-size: 0.65rem;
+            }
+            .project-table thead th,
+            .project-table tbody td {
+                padding: 0.3rem 0.2rem;
+            }
+
+            .pagination-btn {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.75rem;
+            }
+
+            .client-logo {
+                min-height: 50px;
+                padding: 0.4rem;
+            }
+            .client-logo img {
+                max-height: 30px;
+            }
+            .client-logo .logo-placeholder {
+                font-size: 0.7rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding: 0 15px;
+            }
+            .footer-brand .footer-logo {
+                font-size: 20px;
+            }
+            .footer-brand .footer-tagline {
+                font-size: 0.8rem;
+                margin-bottom: 20px;
+            }
+            .footer-col h4 {
+                font-size: 0.8rem;
+                margin-bottom: 18px;
+            }
+            .footer-links li {
+                margin-bottom: 10px;
+            }
+            .footer-links li a {
+                font-size: 0.85rem;
+            }
+            .footer-socials {
+                gap: 8px;
+            }
+            .social-icon {
+                width: 36px;
+                height: 36px;
+            }
+            .social-icon svg {
+                width: 16px;
+                height: 16px;
+            }
+            .footer-bottom {
+                padding: 15px 15px;
+                font-size: 0.75rem;
+                margin-top: 30px;
+            }
+
+            .mobile-menu-panel {
+                width: 260px;
+                padding: 60px 18px 18px 18px;
+            }
+            .mobile-menu-panel a {
+                font-size: 14px;
+                padding: 10px 0;
+            }
+            .mobile-menu-panel .close-btn {
+                font-size: 24px;
+                top: 16px;
+                right: 16px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .logo {
+                font-size: 11px;
+            }
+            .hamburger span {
+                width: 20px;
+                height: 2px;
+            }
+            .mobile-menu-panel {
+                width: 230px;
+                padding: 55px 15px 15px 15px;
+            }
+            .mobile-menu-panel a {
+                font-size: 13px;
+                padding: 8px 0;
+            }
+            .stat-number {
+                font-size: 1.5rem;
+            }
+            .project-table {
+                font-size: 0.55rem;
+            }
+            .project-table thead th,
+            .project-table tbody td {
+                padding: 0.2rem 0.15rem;
+            }
+            .pagination-btn {
+                padding: 0.2rem 0.4rem;
+                font-size: 0.65rem;
+            }
+            .client-logo {
+                min-height: 40px;
+                padding: 0.3rem;
+            }
+            .client-logo img {
+                max-height: 25px;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .stat-number {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================================================================ -->
+    <!-- NAVBAR                                                           -->
+    <!-- ================================================================ -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            PT. Triguna Mitra Teknik
+        </a>
+        <div class="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="project-list.html" class="active">Project List</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu-panel" id="mobilePanel">
+        <button class="close-btn" id="closeMenuBtn">&times;</button>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="project-list.html" class="active">Project List</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- HERO SECTION                                                     -->
+    <!-- ================================================================ -->
+    <section class="bg-gray-100/80 py-12 md:py-16 border-b border-gray-200/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in-up">
+            <h1 class="hero-title text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 mb-2 tracking-tight">
+                Daftar Proyek Kami
+            </h1>
+            <p class="text-base md:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed font-medium">
+                Automation System Partner
+            </p>
+        </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- KATEGORI PROYEK                                                  -->
+    <!-- ================================================================ -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        <div class="text-center mb-10">
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Kategori Proyek</h2>
+            <p class="text-gray-500 mt-2 text-sm md:text-base">Klik salah satu kategori untuk melihat detail proyek</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 md:gap-6">
+
+            <div class="category-card" data-category="otomasi" onclick="openModal('otomasi')">
+                <div class="icon-wrap">
+                    <i class="fas fa-industry"></i>
+                </div>
+                <div class="cat-title">Otomasi dan Sistem Produksi</div>
+            </div>
+
+            <div class="category-card" data-category="robotik" onclick="openModal('robotik')">
+                <div class="icon-wrap">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="cat-title">Robotik dan Material Handling</div>
+            </div>
+
+            <div class="category-card" data-category="mekanikal" onclick="openModal('mekanikal')">
+                <div class="icon-wrap">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="cat-title">Mekanikal, Elektrikal, dan Energi</div>
+            </div>
+
+            <div class="category-card" data-category="sipil" onclick="openModal('sipil')">
+                <div class="icon-wrap">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="cat-title">Sipil dan Konstruksi</div>
+            </div>
+
+            <div class="category-card" data-category="smartgreen" onclick="openModal('smartgreen')">
+                <div class="icon-wrap">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="cat-title">Smart Green System</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- DATA TABEL PROYEK                                                -->
+    <!-- ================================================================ -->
+    <section class="bg-white border-y border-gray-200/60 py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-6 text-center">Riwayat Proyek</h2>
+
+            <div class="table-wrapper">
+                <table class="project-table" id="projectTable">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Project Title</th>
+                            <th>Po Origin</th>
+                            <th>Place Job</th>
+                            <th>Location</th>
+                            <th>Year</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 mt-6">
+                <div class="text-sm text-gray-600" id="paginationInfo">
+                    Menampilkan 1-10 dari 90 data
+                </div>
+                <div class="flex items-center gap-2 flex-wrap" id="paginationControls">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- STATISTIK & LOGO KLIEN                                           -->
+    <!-- ================================================================ -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-10 mb-12">
+            <div class="text-center">
+                <div class="stat-number">14</div>
+                <div class="stat-label">Tahun Pengalaman</div>
+            </div>
+            <div class="text-center">
+                <div class="stat-number">700+</div>
+                <div class="stat-label">Proyek Selesai</div>
+            </div>
+            <div class="text-center">
+                <div class="stat-number">102+</div>
+                <div class="stat-label">Mitra Aktif</div>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-center text-sm uppercase tracking-wider text-gray-400 font-semibold mb-5">
+                — Our Clients —
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4" id="clientLogosContainer">
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- FOOTER                                                           -->
+    <!-- ================================================================ -->
+    <footer class="tmt-luxury-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">PT. Triguna Mitra <span>Teknik</span></a>
+                <p class="footer-tagline">Over 10 years of industrial expertise, delivering elite guidance and high-precision execution in Mechanical Electrical Installation and Industrial Automation Systems.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon">
+                        <svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="#" class="social-icon">
+                        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Approach</a></li>
+                    <li><a href="#">Corporate Site Map</a></li>
+                    <li><a href="#">Accessibility</a></li>
+                    <li><a href="#">Factory Facilities</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Solutions</h4>
+                <ul class="footer-links">
+                    <li><a href="#">System Automation</a></li>
+                    <li><a href="#">Electrical Component Part</a></li>
+                    <li><a href="#">Mechanical Installation</a></li>
+                    <li><a href="#">Heavy Machine Tooling</a></li>
+                    <li><a href="#">Industrial Control Panel</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Digital Industries</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Mechanical Engineering</a></li>
+                    <li><a href="#">Industrial Automation</a></li>
+                    <li><a href="#">Power Generation Systems</a></li>
+                    <li><a href="#">Automotive Manufacturing</a></li>
+                    <li><a href="#">Building Infrastructure</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 PT. Triguna Mitra Teknik. All Rights Reserved.</p>
+            <p>Automation System Partner</p>
+        </div>
+    </footer>
+
+    <!-- ================================================================ -->
+    <!-- FLOATING BUTTONS                                                 -->
+    <!-- ================================================================ -->
+
+    <a id="whatsappFloat"
+    href="https://wa.me/6281234567890?text=Halo%20PT.%20Triguna%20Mitra%20Teknik"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Hubungi via WhatsApp"
+    title="Hubungi via WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<button id="scrollTopBtn" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- ================================================================ -->
+<!-- MODAL                                                            -->
+<!-- ================================================================ -->
+<div id="projectModal" class="modal-overlay" onclick="closeModalOutside(event)">
+    <div class="modal-box relative" onclick="event.stopPropagation();">
+        <button class="modal-close" onclick="closeModal()" aria-label="Tutup">&times;</button>
+        <div class="modal-title" id="modalTitle">Kategori</div>
+        <div class="modal-sub" id="modalSub">Daftar proyek unggulan</div>
+        <ul class="modal-project-list" id="modalList">
+        </ul>
+        <div class="mt-4 text-xs text-gray-400 border-t border-gray-100 pt-3 text-right">
+            <i class="fas fa-chevron-right brand-red text-xs mr-1"></i> Klik di luar untuk menutup
+        </div>
+    </div>
+</div>
+
+<!-- ================================================================ -->
+<!-- JAVASCRIPT                                                       -->
+<!-- ================================================================ -->
+<script>
+    (function() {
+        'use strict';
+
+        // ============================================================
+        // MOBILE MENU
+        // ============================================================
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobilePanel = document.getElementById('mobilePanel');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+
+        function openMenu() {
+            mobilePanel.classList.add('open');
+            mobileOverlay.classList.add('active');
+            hamburgerBtn.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            mobilePanel.classList.remove('open');
+            mobileOverlay.classList.remove('active');
+            hamburgerBtn.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        hamburgerBtn.addEventListener('click', () => {
+            if (mobilePanel.classList.contains('open')) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        });
+
+        closeMenuBtn.addEventListener('click', closeMenu);
+        mobileOverlay.addEventListener('click', closeMenu);
+
+        document.querySelectorAll('.mobile-menu-panel a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobilePanel.classList.contains('open')) {
+                closeMenu();
+            }
+        });
+
+        // ============================================================
+        // DATA PROYEK
+        // ============================================================
+        const projects = [
+            { no: 1, title: "Renewal Addres Hemming D80N", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2013 },
+            { no: 2, title: "Installasi Program Robot Cap Up UB/MB", po: "PT. LEAD ENGINEERING", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2013 },
+            { no: 3, title: "Washing Unit Machine", po: "PT. MORI PRESISI", place: "PT. KAWASAKI MOTOR INDONESIA", location: "JAKARTA", year: 2013 },
+            { no: 4, title: "Program and Design U/B Buffer #0 Robot", po: "PT. LEAD ENGINEERING", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2013 },
+            { no: 5, title: "Program and Design OK/NG Conveyor", po: "PT. PUTRA MAS TEKNIK", place: "PT. INKOASKU", location: "JAKARTA", year: 2013 },
+            { no: 6, title: "U/B Line Common Line Cap-UP", po: "PT. LEAD ENGINEERING", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2013 },
+            { no: 7, title: "Modification Pokayoke and Stamping Numbering", po: "PT. LEAD ENGINEERING", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2013 },
+            { no: 8, title: "Interlock Safety Door Casting Line", po: "PT. PUTRA MAS TEKNI", place: "PT. ASIAN ISUZU CASTING CENTER", location: "KARAWANG", year: 2013 },
+            { no: 9, title: "Program and Design Panel Back Door D40G", po: "PT. LEAD ENGINEERING", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2013 },
+            { no: 10, title: "Modification Sterilizer Palm Oven", po: "CV. MITRA TEKNIK SEJAHTERA", place: "PT. ASTRA ARGO LESTARI - ACEH PLANT", location: "ACEH", year: 2013 },
+            { no: 11, title: "Pokayoke Tightening System Engine Block Assy", po: "PT. DELTA JAYA PERKASA", place: "PT. ASTRA DAIHATSU MOTOR - ENGINE PLANT", location: "KARAWANG", year: 2014 },
+            { no: 12, title: "Renewal Panel Main Body Robot #6-#7 D40G", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2014 },
+            { no: 13, title: "Quenching Tank Cooling System", po: "PT. NETUREN IDONESIA", place: "PT. NETUREN INDONESIA", location: "BEKASI", year: 2014 },
+            { no: 14, title: "Additional Robot Interlock to Jig D40G Rear Body", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2014 },
+            { no: 15, title: "Magnetizing and Demagnetizing Crankshaft Machine", po: "PT. EKAPRASARANA ARYAGUNASATYA", place: "PT. METALART ASTRA INDONESIA", location: "KARAWANG", year: 2014 },
+            { no: 16, title: "MAgnetizing and Demagnetizing Forged Part Machine", po: "PT. EKAPRASARANA ARYAGUNASATYA", place: "PT. METALART ASTRA INDONESIA", location: "KARAWANG", year: 2014 },
+            { no: 17, title: "Installation Hemming D17D", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2014 },
+            { no: 18, title: "Program and Design Robot Cabin HKB", po: "PT. EKAPRASARANA ARYAGUNASATYA", place: "PT. HANYA KARYA BAHANA", location: "BEKASI", year: 2014 },
+            { no: 19, title: "Pokayoke Sensor and Modification Body Code WBS#2", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2015 },
+            { no: 20, title: "Programming and Design Auto Spot Gun MB#5", po: "PT. EKAPRASARANA ARYAGUNASATYA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2015 },
+            { no: 21, title: "Welding Counter System All Body Shop", po: "PT. NADESCO INDONESIA", place: "PT. NISSAN MOTOR INDONESIA", location: "KARAWANG", year: 2015 },
+            { no: 22, title: "Automatic Air Blow Ducting", po: "PT. PUTRA MAS TEKNIK", place: "PT. ASIAN ISUZU CASTING CENTE", location: "KARAWANG", year: 2015 },
+            { no: 23, title: "Programming and Wiring 4L45W SPM", po: "PT. NADESCO INDONESIA", place: "PT. TOKAI RIKA INDONESIA", location: "BEKASI", year: 2015 },
+            { no: 24, title: "Crusher Machine", po: "PT. PUTRA MAS TEKNIK", place: "PT. SANTOS JAYA ABADI", location: "KARAWANG", year: 2015 },
+            { no: 25, title: "Modification Rolling Machine", po: "PT. PMT PHOENIX INDONESIA", place: "PT. PMT PHOENIX INDONESIA", location: "BEKASI", year: 2015 },
+            { no: 26, title: "Programming and Wiring 800A", po: "PT. NADESCO INDONESIA", place: "PT. TOKAI RIKA INDONESIA", location: "BEKASI", year: 2015 },
+            { no: 27, title: "U/B Line Exclusive D30D", po: "PT. OKAYA INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2016 },
+            { no: 28, title: "Moving Machine Heattreatment", po: "PT. NETUREN IDONESIA", place: "PT. YKT GEAR", location: "KARAWANG", year: 2016 },
+            { no: 29, title: "Installation CGM Line Furnace Machine", po: "PT. NETUREN IDONESIA", place: "PT. MEIRA MANUFACTURING INDONESIA", location: "KARAWANG", year: 2016 },
+            { no: 30, title: "Robot Cabin Welding CO Dandory 2 Jig System", po: "PT. EKAPRASARANA ARYAGUNASATYA", place: "PT. HANYA KARYA BAHANA", location: "BEKASI", year: 2016 },
+            { no: 31, title: "Robot Cabin Welding CO Dandory 1 Jig System", po: "PT. EKAPRASARANA ARYAGUNASATYA", place: "PT. HANYA KARYA BAHANA", location: "BEKASI", year: 2016 },
+            { no: 32, title: "Robot Cabin Welding CO Curtain", po: "PT. GREENLAND METAL STAMPING INDONESIA", place: "PT. GREENLAND METAL STAMPING INDONESIA", location: "BEKASI", year: 2016 },
+            { no: 33, title: "Modification Hemming D17D to D21N Double Layer", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2016 },
+            { no: 34, title: "Modification Hemming D17D to D30D Single Layer", po: "PT. SHINKOH INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2016 },
+            { no: 35, title: "WWT Control Panel", po: "PT. MIYAKO ETECH INDONESIA", place: "PT. HIRUTA KOGYO INDONESIA", location: "KARAWANG", year: 2017 },
+            { no: 36, title: "Installation Electrical & Mechanical CED Boot Painting", po: "PT. OKAYA INDONESIA", place: "PT. HIRUTA KOGYO INDONESIA", location: "KARAWANG", year: 2017 },
+            { no: 37, title: "Hemming Line D14D", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2017 },
+            { no: 38, title: "Robot Tending Head Cylinder", po: "PT. NISSAN MOTOR INDONESIA", place: "PT. NISSAN MOTOR INDONESIA", location: "PURWAKARTA", year: 2017 },
+            { no: 39, title: "Wiring and Assembly Jig", po: "PT. NADESCO INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2017 },
+            { no: 40, title: "Installation Busbar System", po: "PT. CENTURY BATTERY INDONESIA", place: "PT. CENTURY BATTERY INDONESIA", location: "KARAWANG", year: 2017 },
+            { no: 41, title: "Robot Glue Spray Tufindo", po: "PT. MARUKA INDONESIA", place: "PT. TUFINDO NITTOKU AUTENEUM", location: "KARAWANG", year: 2017 },
+            { no: 42, title: "Installation LED Lamp Ware House", po: "PT. GAYA MOTOR", place: "PT. GAYA MOTOR", location: "JAKARTA", year: 2017 },
+            { no: 43, title: "Robot Spot Welding 3 Station Member Grandmax", po: "PT. GAYA MOTOR", place: "PT. GAYA MOTOR", location: "JAKARTA", year: 2017 },
+            { no: 44, title: "Electrical Building", po: "PT. KRIYA ERATAMA INTECH", place: "PT. KRIYA ERATAMA INTECH", location: "BEKASI", year: 2018 },
+            { no: 45, title: "Robot Handling Yutaka", po: "PT MARUKA INDONESIA", place: "PT. YUTAKA MANUFACTURING INDONESIA", location: "BEKASI", year: 2018 },
+            { no: 46, title: "Welding Counter System", po: "PT. NADESCO INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2018 },
+            { no: 47, title: "Robot Spot System", po: "PT. NADESCO INDONESIA", place: "PT. SEBASTIAN JAYA METAL", location: "BEKASI", year: 2018 },
+            { no: 48, title: "UB Exclusife D21N", po: "PT. KRIYA ERATAMA INTECH", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
+            { no: 49, title: "Electrical Outerline Hemming D14N", po: "PT. KRIYA ERATAMA INTECH", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
+            { no: 50, title: "Modification Hemming D30D and D17D", po: "PT. SHINKOH INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
+            { no: 51, title: "Capacity UP Hemming D17D", po: "PT. SHINKOH INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
+            { no: 52, title: "Capacity UP Hemming D17D", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "KARAWANG", year: 2019 },
+            { no: 53, title: "Modification Robot Handling MB#4", po: "PT. KRIYA ERATAMA INTECH", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
+            { no: 54, title: "Installatio Oven Heater", po: "PT. NETUREN IDONESIA", place: "PT. YAMAHA INDONESIA MOTOR MANUFACTURING", location: "KARAWANG", year: 2019 },
+            { no: 55, title: "Welding Counter Sentral Welding", po: "PT. NADESCO INDONESIA", place: "PT. NISSAN MOTOR INDONESIA", location: "PURWAKARTA", year: 2019 },
+            { no: 56, title: "Robot Handling Hub Front", po: "PT. UNGGUL SEMESTA", place: "PT. ASTRA HONDA MOTOR - PURWAKARTA PLANT", location: "PURWAKARTA", year: 2019 },
+            { no: 57, title: "Washing Machine Engine Block 4A9", po: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2019 },
+            { no: 58, title: "Engine Dot Marking 4A9", po: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2019 },
+            { no: 59, title: "Under Rear D55L", po: "PT. SHINKOH INDONESIA", place: "PERODUA MANUFACTRUING Sdn", location: "MALAYSIA", year: 2019 },
+            { no: 60, title: "Dash Cowl D55L", po: "PT. KRIYA ERATAMA INTECH", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
+            { no: 61, title: "Additional 2 Station Robot Stud", po: "PT. MARUKA INDONESIA", place: "PT. SEBASTIAN JAYA METAL", location: "BEKASI", year: 2019 },
+            { no: 62, title: "Hemming Double Layer D55L", po: "PT. SHINKOH INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2019 },
+            { no: 63, title: "T8N OP10, OP11, OP 12 RHLH PT HK Pati", po: "PT. SHINKOH INDONESIA", place: "PT. HK-PATI", location: "KARAWANG", year: 2019 },
+            { no: 64, title: "Electrical for Wiring Gripper PT. MMKI", po: "PT. SHINKOH INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2019 },
+            { no: 65, title: "Hemming Double Layer D26A", po: "PT. SHINKOH INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2020 },
+            { no: 66, title: "Hemming Single Layer 560", po: "PT. SHINKOH INDONESIA", place: "PT. TOYOTA MOTOR MANUFACTURING INDONESIA", location: "KARAWANG", year: 2020 },
+            { no: 67, title: "Side Member D26A", po: "PT. KRIYA ERATAMA INTECH", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2020 },
+            { no: 68, title: "Overhoul Robot K & M", po: "PT. NADESCO INDONESIA", place: "PT. SUZUKI INDOMOBIL MOTOR", location: "BEKASI", year: 2020 },
+            { no: 69, title: "3M0A Wiring Jig and System Modification PT. HK-Pat", po: "PT. SHINKOH INDONESIA", place: "PT. HK-PATI", location: "KARAWANG", year: 2020 },
+            { no: 70, title: "Under Rear D26A", po: "PT. SHINKOH INDONESIA", place: "PERODUA MANUFACTRUING Sdn", location: "MALAYSIA", year: 2021 },
+            { no: 71, title: "Additional Camera Dot Marking 4A9", po: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2021 },
+            { no: 72, title: "Repari HMI Balaraja Plant", po: "PT. RINNAI INDONESIA", place: "PT. RINNAI INDONESIA", location: "TANGGERANG", year: 2021 },
+            { no: 73, title: "Electrical Modification Roof D26A", po: "PT. RIPENART INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2021 },
+            { no: 74, title: "Servo Press Hub D40D", po: "PT. MENARA TERUS MAKMUR", place: "PT. MENARA TERUS MAKMUR", location: "BEKASI", year: 2021 },
+            { no: 75, title: "Robot Laser Marking Sheet", po: "PT. OKAYA INDONESIA", place: "PT. JFE STEEL GALVANIZING INDONESIA", location: "BEKASI", year: 2021 },
+            { no: 76, title: "Replacing Electrical Hanger ADM SAP", po: "PT. ADIBUANA SURYA PERKASA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2021 },
+            { no: 77, title: "D26A Hemming Line And Outer Line", po: "PT. SHINKOH INDONESIA", place: "PT. ASTRA DAIHATSU MOTOR - SUNTER ASSY PLANT", location: "JAKARTA", year: 2021 },
+            { no: 78, title: "Installation New Area Y4L Front Floor", po: "PT. NADESCO INDONESIA", place: "PT. SUZUKI INDOMOBIL MOTOR", location: "BEKASI", year: 2021 },
+            { no: 79, title: "Installation Utility Power, Air and Water Piping", po: "PT. INDONESIA THAI SUMMIT AUTO", place: "PT. INDONESIA THAI SUMMIT AUTO", location: "KARAWANG", year: 2021 },
+            { no: 80, title: "Automation Tool Lifter Broaching", po: "PT. MENARA TERUS MAKMUR", place: "PT. MENARA TERUS MAKMUR", location: "BEKASI", year: 2022 },
+            { no: 81, title: "Relayout Y4L Line Sub Assy", po: "PT. ADIBUANA SURYA PERKASA", place: "PT. SUZUKI INDOMOBIL MOTOR", location: "BEKASI", year: 2022 },
+            { no: 82, title: "Installation D74A Small Side Member", po: "PT. ASTRA DAIHATSU MOTOR", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2022 },
+            { no: 83, title: "Install Robot Handling Press 2000T", po: "PT. NADESCO INDONESIA", place: "PT. SUZUKI INDOMOBIL MOTOR", location: "BEKASI", year: 2022 },
+            { no: 84, title: "Install Robot UBS UBC Painting", po: "PT. ENGINEERING SOLUTION AUTOMATION", place: "PT. ASTRA DAIHATSU MOTOR - KARAWANG ASSY PLANT", location: "KARAWANG", year: 2022 },
+            { no: 85, title: "Modifification Skid MD Line", po: "PT. ISUZU ASIAN MOTOR INDONESIA", place: "PT. ISUZU ASIAN MOTOR INDONESIA", location: "KARAWANG", year: 2022 },
+            { no: 86, title: "Centralized Oil Filling", po: "PT. ISUZU ASIAN MOTOR INDONESIA", place: "PT. ISUZU ASIAN MOTOR INDONESIA", location: "KARAWANG", year: 2023 },
+            { no: 87, title: "Service Part Pallet SL", po: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2023 },
+            { no: 88, title: "Modifikasi Hanger Side Body Expander", po: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", place: "PT. MITSUBISHI MOTOR KRAMAYUDHA INDONESIA", location: "BEKASI", year: 2023 },
+            { no: 89, title: "Replacement Auto Conveyor Transfer MB#1", po: "PT. ASTRA DAIHATSU MOTOR", place: "PT. ASTRA DAIHATSU MOTOR", location: "JAKARTA", year: 2023 },
+            { no: 90, title: "Relayout Robot YHA Line", po: "PT. NADESCO INDONESIA", place: "PT. SUZUKI INDOMOBIL MOTOR", location: "BEKASI", year: 2023 }
+        ];
+
+        const clients = [
+            { name: "DAIHATSU", logo: "img/client-1.png" },
+            { name: "NISSAN", logo: "img/client-2.png" },
+            { name: "MITSUBISHI", logo: "img/client-3.png" },
+            { name: "ISUZU", logo: "img/client-4.png" },
+            { name: "CM", logo: "img/client-5.png" },
+            { name: "SUZUKI", logo: "img/client-6.png" },
+            { name: "HK-PATI", logo: "img/client-7.png" },
+            { name: "AHM", logo: "img/client-8.png" },
+            { name: "NADESCO", logo: "img/client-9.png" },
+            { name: "IEXC", logo: "img/client-10.png" },
+            { name: "TAMAN-RIPENART", logo: "img/client-11.png" },
+            { name: "SPC", logo: "img/client-12.png" },
+            { name: "OPINS", logo: "img/client-13.png" },
+            { name: "PSI", logo: "img/client-14.png" },
+            { name: "OKAYA", logo: "img/client-15.png" },
+            { name: "KEI", logo: "img/client-16.png" },
+            { name: "MARUKA", logo: "img/client-17.png" },
+            { name: "TSUBACO", logo: "img/client-18.png" },
+            { name: "RINNAI", logo: "img/client-19.png" },
+            { name: "SANTOSJA", logo: "img/client-20.png" },
+            { name: "SHARP", logo: "img/client-21.png" },
+            { name: "NABATI", logo: "img/client-22.png" },
+            { name: "GLICO", logo: "img/client-23.png" },
+            { name: "POMI", logo: "img/client-24.png" },
+            { name: "PLN", logo: "img/client-25.png" },
+            { name: "PERTAMINA", logo: "img/client-26.png" }
+        ];
+
+        const rowsPerPage = 10;
+        let currentPage = 1;
+        const totalPages = Math.ceil(projects.length / rowsPerPage);
+
+        const tableBody = document.getElementById('tableBody');
+        const paginationInfo = document.getElementById('paginationInfo');
+        const paginationControls = document.getElementById('paginationControls');
+        const clientContainer = document.getElementById('clientLogosContainer');
+
+        function renderClients() {
+            let html = '';
+            clients.forEach(client => {
+                html += `
+                    <div class="client-logo">
+                        <img src="${client.logo}" alt="${client.name}" title="${client.name}" 
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                        <span class="logo-placeholder" style="display:none;">${client.name}</span>
+                    </div>
+                `;
+            });
+            clientContainer.innerHTML = html;
+        }
+
+        function renderTable(page) {
+            const start = (page - 1) * rowsPerPage;
+            const end = Math.min(start + rowsPerPage, projects.length);
+            const pageData = projects.slice(start, end);
+
+            let html = '';
+            pageData.forEach(p => {
+                html += `
+                        <tr>
+                            <td class="font-medium">${p.no}</td>
+                            <td>${p.title}</td>
+                            <td>${p.po}</td>
+                            <td>${p.place}</td>
+                            <td>${p.location}</td>
+                            <td>${p.year}</td>
+                        </tr>
+                    `;
+            });
+            tableBody.innerHTML = html;
+
+            paginationInfo.textContent = `Menampilkan ${start+1}-${end} dari ${projects.length} data`;
+            renderPagination(page);
+        }
+
+        function renderPagination(current) {
+            let btns = '';
+            btns += `<button class="pagination-btn ${current === 1 ? 'disabled' : ''}" onclick="changePage(${current - 1})" ${current === 1 ? 'disabled' : ''}>‹</button>`;
+
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === current) {
+                    btns += `<button class="pagination-btn active" disabled>${i}</button>`;
+                } else {
+                    btns += `<button class="pagination-btn" onclick="changePage(${i})">${i}</button>`;
+                }
+            }
+
+            btns += `<button class="pagination-btn ${current === totalPages ? 'disabled' : ''}" onclick="changePage(${current + 1})" ${current === totalPages ? 'disabled' : ''}>›</button>`;
+
+            paginationControls.innerHTML = btns;
+        }
+
+        window.changePage = function(page) {
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            renderTable(currentPage);
+            document.querySelector('.project-table').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+        const modalOverlay = document.getElementById('projectModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSub = document.getElementById('modalSub');
+        const modalList = document.getElementById('modalList');
+
+        const categoryData = {
+            otomasi: {
+                title: 'Otomasi dan Sistem Produksi',
+                items: ['PLC untuk Mesin Packing', 'PLC untuk Mesin Forming', 'PLC untuk Mesin Centering', 'Pemasangan MCC']
+            },
+            robotik: {
+                title: 'Robotik dan Material Handling',
+                items: ['Lengan Robot 6 Axis', 'Sistem Pick and Place', 'Otomasi Palletizing', 'AGV (Automated Guided Vehicle)']
+            },
+            mekanikal: {
+                title: 'Mekanikal, Elektrikal, dan Energi',
+                items: ['Instalasi Panel Listrik', 'Sistem Energi Terbarukan', 'Kontrol Sistem Hidrolik', 'Audit Energi Industri']
+            },
+            sipil: {
+                title: 'Sipil dan Konstruksi',
+                items: ['Konstruksi Gedung Industri', 'Pembangunan Jalan Akses', 'Pondasi Mesin Berat', 'Struktur Baja & Beton']
+            },
+            smartgreen: {
+                title: 'Smart Green System',
+                items: ['Sistem Smart Building', 'Panel Surya Atap', 'Pengolahan Limbah Industri', 'Efisiensi Energi Gedung']
+            }
+        };
+
+        window.openModal = function(categoryKey) {
+            const data = categoryData[categoryKey];
+            if (!data) return;
+
+            modalTitle.textContent = data.title;
+            modalSub.textContent = 'Daftar proyek unggulan dalam kategori ini';
+
+            modalList.innerHTML = '';
+            data.items.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                modalList.appendChild(li);
+            });
+
+            modalOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closeModal = function() {
+            modalOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        };
+
+        window.closeModalOutside = function(event) {
+            if (event.target === modalOverlay) {
+                closeModal();
+            }
+        };
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        const scrollBtn = document.getElementById('scrollTopBtn');
+
+        function toggleScrollBtn() {
+            if (window.scrollY > 400) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        }
+
+        window.addEventListener('scroll', toggleScrollBtn, { passive: true });
+        window.addEventListener('load', toggleScrollBtn);
+
+        scrollBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        renderTable(1);
+        renderClients();
+
+        console.log('Project List page loaded. Total projects: ' + projects.length);
+
+    })();
+</script>
+
+</body>
+</html>
